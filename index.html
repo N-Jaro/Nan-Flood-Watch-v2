@@ -47,10 +47,14 @@
           </label>
           <div class="calm-search-row">
             <input type="search" id="home-search-input" name="q"
+                   autocomplete="off"
                    placeholder="เช่น บ้านศรีบุญเรือง, วัดภูมินทร์..."
-                   aria-label="Search community" />
+                   aria-label="Search community"
+                   aria-autocomplete="list"
+                   aria-controls="home-search-suggest" />
             <button type="submit" class="btn btn-primary" data-th="ค้นหา" data-en="Search">ค้นหา</button>
           </div>
+          <div class="smart-suggest" id="home-search-suggest" role="listbox"></div>
           <div class="calm-search-hint" data-th="ดูความลึกน้ำท่วมจริงจากจุดสำรวจ 1,185 จุดทั่วเมืองน่าน" data-en="Checks 1,185 real surveyed flood marks across Mueang Nan">
             ดูความลึกน้ำท่วมจริงจากจุดสำรวจ 1,185 จุดทั่วเมืองน่าน
           </div>
