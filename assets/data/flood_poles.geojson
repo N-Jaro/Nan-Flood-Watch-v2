@@ -1,0 +1,228 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "sample": true,
+    "reference_station": "N.1",
+    "reference_name": "Phatthana Phak Nuea Bridge (Nan River)",
+    "note_th": "ชุดข้อมูลตัวอย่าง 12 หลักระดับน้ำ (ฝั่งตะวันตก–ตะวันออก) เพื่อทดสอบระบบ สามารถแทนที่ไฟล์นี้ด้วยข้อมูลสำรวจจริงได้ทันที",
+    "note_en": "Sample dataset of 12 reference poles (West & East banks) for testing. Replace this file with finalized field survey data anytime."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7712, 18.7865] },
+      "properties": {
+        "pole_id": "W01",
+        "pole_name": "ท่าลี่–สะพานพัฒนาภาคเหนือ (ฝั่งตะวันตก)",
+        "pole_name_en": "Tha Li – Phatthana Phak Nuea Bridge (West)",
+        "bank": "west",
+        "tambon": "เทศบาลเมืองน่าน",
+        "community": "บ้านท่าลี่",
+        "lat": 18.7865,
+        "lng": 100.7712,
+        "base_level_msl": 199.1,
+        "max_flood_level_msl": 201.35,
+        "n1_threshold_m": 6.6,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7728, 18.7812] },
+      "properties": {
+        "pole_id": "W02",
+        "pole_name": "ถนนสุมนเทวราช หน้าวัดภูมินทร์",
+        "pole_name_en": "Sumon Thewarat Rd – Wat Phumin",
+        "bank": "west",
+        "tambon": "เทศบาลเมืองน่าน",
+        "community": "บ้านภูมินทร์–ท่าลี่",
+        "lat": 18.7812,
+        "lng": 100.7728,
+        "base_level_msl": 199.65,
+        "max_flood_level_msl": 201.4,
+        "n1_threshold_m": 7.1,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7739, 18.7768] },
+      "properties": {
+        "pole_id": "W03",
+        "pole_name": "ชุมชนบ้านศรีบุญเรือง (ซอยริมน้ำ)",
+        "pole_name_en": "Ban Si Bun Rueang (Riverside Soi)",
+        "bank": "west",
+        "tambon": "เทศบาลเมืองน่าน",
+        "community": "บ้านศรีบุญเรือง",
+        "lat": 18.7768,
+        "lng": 100.7739,
+        "base_level_msl": 198.9,
+        "max_flood_level_msl": 201.25,
+        "n1_threshold_m": 6.5,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7695, 18.7745] },
+      "properties": {
+        "pole_id": "W04",
+        "pole_name": "ตลาดตั้งจิตนุสรณ์ – ถนนอนันตวรฤทธิเดช",
+        "pole_name_en": "Tangjitnusorn Market – Anantaworaritthidet Rd",
+        "bank": "west",
+        "tambon": "เทศบาลเมืองน่าน",
+        "community": "บ้านในเวียง",
+        "lat": 18.7745,
+        "lng": 100.7695,
+        "base_level_msl": 200.1,
+        "max_flood_level_msl": 201.45,
+        "n1_threshold_m": 7.5,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7708, 18.7694] },
+      "properties": {
+        "pole_id": "W05",
+        "pole_name": "ชุมชนบ้านหัวเวียงใต้ – แยกโรงพยาบาลน่าน",
+        "pole_name_en": "Ban Hua Wiang Tai – Nan Hospital Jct",
+        "bank": "west",
+        "tambon": "เทศบาลเมืองน่าน",
+        "community": "บ้านหัวเวียงใต้",
+        "lat": 18.7694,
+        "lng": 100.7708,
+        "base_level_msl": 199.4,
+        "max_flood_level_msl": 201.2,
+        "n1_threshold_m": 7.05,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7662, 18.7642] },
+      "properties": {
+        "pole_id": "W06",
+        "pole_name": "บ้านพญาวัด – แนวถนนยันตรกิจโกศล",
+        "pole_name_en": "Ban Phaya Wat – Yantrakitkoson Rd",
+        "bank": "west",
+        "tambon": "ต.ดู่ใต้",
+        "community": "บ้านพญาวัด",
+        "lat": 18.7642,
+        "lng": 100.7662,
+        "base_level_msl": 199.85,
+        "max_flood_level_msl": 201.15,
+        "n1_threshold_m": 7.55,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7775, 18.7862] },
+      "properties": {
+        "pole_id": "E01",
+        "pole_name": "เชิงสะพานพัฒนาภาคเหนือ (ฝั่งตะวันออก)",
+        "pole_name_en": "Phatthana Phak Nuea Bridge Approach (East)",
+        "bank": "east",
+        "tambon": "ต.ภูเพียง",
+        "community": "บ้านท่าน้าว",
+        "lat": 18.7862,
+        "lng": 100.7775,
+        "base_level_msl": 198.85,
+        "max_flood_level_msl": 201.3,
+        "n1_threshold_m": 6.4,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7798, 18.7815] },
+      "properties": {
+        "pole_id": "E02",
+        "pole_name": "บ้านแสงดาว – ถนนสายน่าน–แม่จริม",
+        "pole_name_en": "Ban Saeng Dao – Nan–Mae Charim Rd",
+        "bank": "east",
+        "tambon": "ต.ฝายแก้ว",
+        "community": "บ้านแสงดาว",
+        "lat": 18.7815,
+        "lng": 100.7798,
+        "base_level_msl": 199.5,
+        "max_flood_level_msl": 201.3,
+        "n1_threshold_m": 7.05,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7812, 18.7765] },
+      "properties": {
+        "pole_id": "E03",
+        "pole_name": "บ้านม่วงตึ๊ด – ปากทางขึ้นพระธาตุแช่แห้ง",
+        "pole_name_en": "Ban Muang Tuet – Phra That Chae Haeng Rd",
+        "bank": "east",
+        "tambon": "ต.ม่วงตึ๊ด",
+        "community": "บ้านม่วงตึ๊ด",
+        "lat": 18.7765,
+        "lng": 100.7812,
+        "base_level_msl": 200.2,
+        "max_flood_level_msl": 201.35,
+        "n1_threshold_m": 7.7,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7782, 18.7722] },
+      "properties": {
+        "pole_id": "E04",
+        "pole_name": "บ้านบุปผาราม (ริมฝั่งแม่น้ำน่าน)",
+        "pole_name_en": "Ban Buppharam (East Riverbank)",
+        "bank": "east",
+        "tambon": "ต.ฝายแก้ว",
+        "community": "บ้านบุปผาราม",
+        "lat": 18.7722,
+        "lng": 100.7782,
+        "base_level_msl": 198.95,
+        "max_flood_level_msl": 201.25,
+        "n1_threshold_m": 6.55,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7768, 18.7675] },
+      "properties": {
+        "pole_id": "E05",
+        "pole_name": "บ้านน้ำล้อม – สะพานศรีบุญเรือง",
+        "pole_name_en": "Ban Nam Lom – Si Bun Rueang Bridge",
+        "bank": "east",
+        "tambon": "ต.ฝายแก้ว",
+        "community": "บ้านน้ำล้อม",
+        "lat": 18.7675,
+        "lng": 100.7768,
+        "base_level_msl": 199.3,
+        "max_flood_level_msl": 201.18,
+        "n1_threshold_m": 6.95,
+        "photos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [100.7835, 18.7648] },
+      "properties": {
+        "pole_id": "E06",
+        "pole_name": "ชุมชนบ้านฝายแก้ว (พื้นที่ลุ่มฝั่งตะวันออก)",
+        "pole_name_en": "Ban Fai Kaeo (East Lowland)",
+        "bank": "east",
+        "tambon": "ต.ฝายแก้ว",
+        "community": "บ้านฝายแก้ว",
+        "lat": 18.7648,
+        "lng": 100.7835,
+        "base_level_msl": 200.45,
+        "max_flood_level_msl": 201.25,
+        "n1_threshold_m": 8.05,
+        "photos": []
+      }
+    }
+  ]
+}

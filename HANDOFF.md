@@ -87,11 +87,11 @@ h:\projects\Nan-Flood-Watch-v2\
 - [ ] Confirm exact **Station N.1** ThaiWater `tele_station_oldcode` & official Watch / Warning / Critical thresholds (`assets/js/core/gauge.js` & `functions/api/n1.js`).
 - [ ] Add observed 2024 flood-extent polygon overlay toggle (GeoJSON/KML) and peak hydrograph link to `marks.html` once team provides the polygon.
 
-### Phase 3: Flood Poles Module (`poles.html` + `assets/js/pages/poles.js`)
-- [ ] Update `NAV_ITEMS` in `assets/js/core/layout.js` and Home card in `index.html` to link to `poles.html`.
-- [ ] Schema (`assets/data/flood_poles.geojson`): `pole_id` (e.g. `E01`/`W01`), `pole_name`, `bank` (`east`/`west` or zone), `lat`, `lng`, `base_level_msl`, `max_flood_level_msl`, `n1_threshold_m`, `photos[]`.
-- [ ] Features: left explainer + example pole photo, right Leaflet map grouped by river bank/zone with custom pole markers, full-width searchable/sortable table, photo lightbox, Google Maps directions, deep link (`?pole=E01`).
-- [ ] **Upgrade over CMFlood:** Live/slider N.1 what-if depth calculation per pole (*"Expected depth at N.1 = X.XX m"*).
+### Phase 3: Flood Poles Module (`poles.html` + `assets/js/pages/poles.js`) — COMPLETED (Sample Dataset)
+- [x] Update `NAV_ITEMS` in `assets/js/core/layout.js` and Home card in `index.html` to link to `poles.html`.
+- [x] Schema (`assets/data/flood_poles.geojson`): `pole_id` (`E01`–`E06`, `W01`–`W06`), `pole_name`, `bank` (`east`/`west`), `lat`, `lng`, `base_level_msl`, `max_flood_level_msl`, `n1_threshold_m`, `photos[]` (12 sample poles ready to swap with real survey data).
+- [x] Features: left explainer + SVG diagram, right Leaflet map grouped by river bank with custom pole badges, full-width searchable/sortable table, detail/photo modal with simulated water-level SVG, Google Maps directions, deep link (`?pole=E01`).
+- [x] **Upgrade over CMFlood:** Live/slider N.1 what-if depth calculation per pole (*"Expected depth at N.1 = X.XX m"*), verified in Chrome (desktop & mobile).
 
 ### Phase 4: Interactive Hazard Maps, "My Location" Lookup & v1 Migration (`risk.html`, `analysis.html`, `damage.html`, `simulation.html`)
 Existing assets available in `h:\projects\Nan-Flood-Risk-info\assets\`:

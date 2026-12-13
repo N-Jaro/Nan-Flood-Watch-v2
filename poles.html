@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หลักระดับน้ำท่วมเมืองน่าน | Nan Flood Poles</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+      <div id="sample-pole-notice"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="หลักระดับน้ำท่วมเมืองน่าน (Flood Warning Poles)"
+              data-en="Mueang Nan Flood Warning Poles">
+            หลักระดับน้ำท่วมเมืองน่าน (Flood Warning Poles)
+          </h1>
+          <p data-th="จำลองความลึกน้ำคาดการณ์ ณ หลักระดับน้ำฝั่งตะวันตกและตะวันออก ตามระดับน้ำสถานี N.1"
+             data-en="Simulate expected water depth at West & East bank reference poles from Station N.1 river level">
+            จำลองความลึกน้ำคาดการณ์ ณ หลักระดับน้ำฝั่งตะวันตกและตะวันออก ตามระดับน้ำสถานี N.1
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="assets/data/flood_poles.geojson" download class="btn btn-outline btn-sm"
+             data-th="⬇ ดาวน์โหลด GeoJSON" data-en="⬇ Download GeoJSON">
+            ⬇ ดาวน์โหลด GeoJSON
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="หลักระดับน้ำที่แสดง" data-en="Visible Poles">หลักระดับน้ำที่แสดง</div>
+          <div class="kpi-value" id="pole-kpi-total">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="หลักที่มีน้ำท่วมถึง" data-en="Poles Flooded">หลักที่มีน้ำท่วมถึง</div>
+          <div class="kpi-value" id="pole-kpi-flooded">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="ความลึกคาดการณ์สูงสุด" data-en="Max Expected Depth">ความลึกคาดการณ์สูงสุด</div>
+          <div class="kpi-value" id="pole-kpi-max">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="ระดับน้ำ N.1 ที่จำลอง" data-en="Simulated N.1 Level">ระดับน้ำ N.1 ที่จำลอง</div>
+          <div class="kpi-value" id="pole-kpi-n1">--</div>
+        </div>
+      </div>
+
+      <!-- 2-Column Top: Explainer + What-If N.1 Slider | Interactive Map -->
+      <section class="poles-grid">
+        <div class="card poles-panel">
+          <div class="slider-card">
+            <div class="slider-top">
+              <strong data-th="จำลองระดับน้ำสถานี N.1 (What-If)" data-en="Station N.1 What-If Level">
+                จำลองระดับน้ำสถานี N.1 (What-If)
+              </strong>
+              <span class="status-pill normal" id="sim-status-pill">--</span>
+            </div>
+            <div class="slider-readout">
+              <span id="sim-n1-val">7.50</span>
+              <span class="unit" data-th="ม. (ระดับน้ำ N.1)" data-en="m (N.1 gauge)">ม. (ระดับน้ำ N.1)</span>
+            </div>
+            <input type="range" id="n1-slider" min="3.0" max="9.5" step="0.05" value="7.5" aria-label="Station N.1 level slider" />
+            <div class="slider-scale">
+              <span data-th="3.0 ม." data-en="3.0 m">3.0 ม.</span>
+              <span data-th="ตลิ่ง 7.0 ม." data-en="Bankfull 7.0 m">ตลิ่ง 7.0 ม.</span>
+              <span data-th="ปี 67 (8.85 ม.)" data-en="2024 (8.85 m)">ปี 67 (8.85 ม.)</span>
+            </div>
+            <div class="preset-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-preset-live"
+                      data-th="ปัจจุบัน (Live)" data-en="Live N.1">ปัจจุบัน (Live)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-preset-bankfull"
+                      data-th="ตลิ่ง 7.00 ม." data-en="Bankfull 7.00 m">ตลิ่ง 7.00 ม.</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-preset-2024"
+                      data-th="น้ำท่วมปี 67 (8.85 ม.)" data-en="2024 Peak (8.85 m)">น้ำท่วมปี 67 (8.85 ม.)</button>
+            </div>
+          </div>
+
+          <div class="pole-explainer">
+            <h3 style="margin:0 0 0.5rem;font-size:0.98rem;" data-th="วิธีอ่านหลักระดับน้ำท่วม" data-en="How to Read a Flood Pole">
+              วิธีอ่านหลักระดับน้ำท่วม
+            </h3>
+            <div class="pole-explainer-row">
+              <svg class="pole-diagram" viewBox="0 0 90 150" aria-label="Flood pole diagram">
+                <rect x="30" y="10" width="30" height="125" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <rect x="31" y="11" width="28" height="25" fill="#9333ea" />
+                <rect x="31" y="36" width="28" height="25" fill="#dc2626" />
+                <rect x="31" y="61" width="28" height="25" fill="#f97316" />
+                <rect x="31" y="86" width="28" height="25" fill="#eab308" />
+                <rect x="31" y="111" width="28" height="23" fill="#16a34a" />
+                <line x1="12" y1="135" x2="78" y2="135" stroke="#475569" stroke-width="3" />
+                <text x="45" y="27" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">&gt;2m</text>
+                <text x="45" y="52" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">1.5m</text>
+                <text x="45" y="77" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">1.0m</text>
+                <text x="45" y="102" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="700">0.5m</text>
+                <text x="45" y="126" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">0m</text>
+              </svg>
+              <div style="font-size:0.83rem;color:var(--text-muted);">
+                <p style="margin:0 0 0.45rem;" data-th="หลักระดับน้ำแต่ละต้นระบุค่าระดับเริ่มท่วมเทียบกับสถานี N.1 (N.1 Threshold)"
+                   data-en="Each reference pole maps local ground elevation to a Station N.1 threshold.">
+                  หลักระดับน้ำแต่ละต้นระบุค่าระดับเริ่มท่วมเทียบกับสถานี N.1 (N.1 Threshold)
+                </p>
+                <p style="margin:0;" data-th="เลื่อนแถบระดับน้ำ N.1 ด้านบน เพื่อดูความลึกคาดการณ์ที่เปลี่ยนไปบนแผนที่และตารางทันที"
+                   data-en="Drag the N.1 slider above to see expected flood depth update across every pole on the map and table.">
+                  เลื่อนแถบระดับน้ำ N.1 ด้านบน เพื่อดูความลึกคาดการณ์ที่เปลี่ยนไปบนแผนที่และตารางทันที
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bank-filter-row" id="bank-filters">
+            <button type="button" class="depth-chip active" data-bank="all" data-th="ทุกฝั่ง" data-en="All Banks">ทุกฝั่ง</button>
+            <button type="button" class="depth-chip" data-bank="west" data-th="ฝั่งตะวันตก (W)" data-en="West Bank (W)">ฝั่งตะวันตก (W)</button>
+            <button type="button" class="depth-chip" data-bank="east" data-th="ฝั่งตะวันออก (E)" data-en="East Bank (E)">ฝั่งตะวันออก (E)</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0.75rem;">
+          <div class="map-wrap">
+            <div id="poles-map"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Searchable & Sortable Table -->
+      <section class="card section-gap">
+        <div class="table-controls">
+          <h2 style="margin:0;font-size:1.1rem;" data-th="ตารางข้อมูลหลักระดับน้ำทั้งหมด" data-en="Flood Warning Poles Directory">
+            ตารางข้อมูลหลักระดับน้ำทั้งหมด
+          </h2>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="pole-search" placeholder="ค้นหารหัส (E01, W02) หรือชื่อชุมชน..."
+                   style="font-family:inherit;font-size:0.86rem;padding:0.42rem 0.65rem;border:1px solid var(--border);border-radius:8px;min-width:220px;" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="pole_id" data-th="รหัส ↕" data-en="Pole ID ↕">รหัส ↕</th>
+                <th data-sort="pole_name" data-th="ตำแหน่ง / ชื่อหลัก ↕" data-en="Location / Pole Name ↕">ตำแหน่ง / ชื่อหลัก ↕</th>
+                <th data-sort="bank" data-th="ฝั่งแม่น้ำ ↕" data-en="Bank ↕">ฝั่งแม่น้ำ ↕</th>
+                <th data-sort="n1_threshold_m" data-th="เริ่มท่วมที่ N.1 ↕" data-en="N.1 Threshold ↕">เริ่มท่วมที่ N.1 ↕</th>
+                <th data-sort="expected_depth" data-th="ความลึกคาดการณ์ ↕" data-en="Expected Depth ↕">ความลึกคาดการณ์ ↕</th>
+                <th data-th="ระดับฐาน / สูงสุด (ม.รทก.)" data-en="Base / Peak (m MSL)">ระดับฐาน / สูงสุด (ม.รทก.)</th>
+                <th data-th="จัดการ" data-en="Actions">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="poles-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pole Photo / Detail Lightbox Modal -->
+  <div class="modal-backdrop" id="pole-modal" role="dialog" aria-modal="true" aria-labelledby="pole-modal-title">
+    <div class="modal-box">
+      <div class="modal-toolbar">
+        <strong id="pole-modal-title" data-th="รายละเอียดหลักระดับน้ำ" data-en="Flood Pole Details">
+          รายละเอียดหลักระดับน้ำ
+        </strong>
+        <div>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="pole-modal-gmaps"
+             data-th="🧭 นำทาง" data-en="🧭 Directions">🧭 นำทาง</a>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-close-pole-modal">✕</button>
+        </div>
+      </div>
+      <div class="pole-modal-body" id="pole-modal-body"></div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="assets/js/pages/poles.js"></script>
+</body>
+</html>

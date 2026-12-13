@@ -7,7 +7,7 @@ import { getLang, toggleLang, t, applyDomI18n } from './i18n.js';
 const NAV_ITEMS = [
   { id: 'home', href: 'index.html', key: 'navHome', soon: false },
   { id: 'marks', href: 'marks.html', key: 'navMarks', soon: false },
-  { id: 'poles', href: '#poles', key: 'navPoles', soon: true },
+  { id: 'poles', href: 'poles.html', key: 'navPoles', soon: false },
   { id: 'risk', href: '#risk', key: 'navRisk', soon: true },
   { id: 'evac', href: '#evac', key: 'navEvac', soon: true },
 ];
