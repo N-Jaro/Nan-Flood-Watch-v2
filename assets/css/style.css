@@ -51,6 +51,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.09) 0%, rgba(241, 245, 249, 0) 58%),
+    radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 100% 620px, 24px 24px;
+  background-repeat: no-repeat, repeat;
 }
 
 a { color: var(--primary); text-decoration: none; }
