@@ -1,5 +1,5 @@
 import { initLayout } from '../core/layout.js';
-import { fetchN1Status, N1_THRESHOLDS } from '../core/gauge.js';
+import { fetchN1Status, classifyN1Level, N1_THRESHOLDS } from '../core/gauge.js';
 import { getLang, t } from '../core/i18n.js';
 
 initLayout('home');
@@ -20,6 +20,9 @@ function renderGauge(g) {
   valEl.textContent = level !== null ? level.toFixed(2) : '--.--';
 
   const status = g.status || 'normal';
+  const heroEl = document.getElementById('n1-hero');
+  if (heroEl) heroEl.className = `calm-status-hero tier-${status}`;
+
   const statusMap = {
     normal: t('statusNormal'),
     watch: t('statusWatch'),
@@ -78,7 +81,20 @@ function renderGauge(g) {
 }
 
 async function boot() {
-  latestGauge = await fetchN1Status();
+  const params = new URLSearchParams(window.location.search);
+  const demoVal = Number.parseFloat(params.get('demo_n1'));
+  if (Number.isFinite(demoVal)) {
+    latestGauge = {
+      station: N1_THRESHOLDS.station,
+      water_level_m: demoVal,
+      critical_m: N1_THRESHOLDS.critical_m,
+      status: classifyN1Level(demoVal),
+      updated_at: new Date().toISOString(),
+      source: 'local-fallback',
+    };
+  } else {
+    latestGauge = await fetchN1Status();
+  }
   renderGauge(latestGauge);
 }
 

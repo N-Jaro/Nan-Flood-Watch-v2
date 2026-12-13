@@ -1154,7 +1154,7 @@ table.data-table {
 
 /* ---------- Calm, Ergonomic Homepage ---------- */
 .calm-status-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  background: linear-gradient(135deg, #064e3b 0%, #15803d 100%);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -1163,7 +1163,35 @@ table.data-table {
   grid-template-columns: 1.25fr 1fr;
   gap: 1.75rem;
   align-items: center;
+  transition: background 0.35s ease;
 }
+.calm-status-hero.tier-normal {
+  background: linear-gradient(135deg, #064e3b 0%, #15803d 100%);
+}
+.calm-status-hero.tier-normal .gauge-bar-fill { background: #86efac; }
+.calm-status-hero.tier-normal .calm-eyebrow { color: #bbf7d0; }
+.calm-status-hero.tier-normal .calm-meta { color: #d1fae5; }
+
+.calm-status-hero.tier-watch {
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+}
+.calm-status-hero.tier-watch .gauge-bar-fill { background: #fde047; }
+.calm-status-hero.tier-watch .calm-eyebrow { color: #fef08a; }
+.calm-status-hero.tier-watch .calm-meta { color: #fef3c7; }
+
+.calm-status-hero.tier-warning {
+  background: linear-gradient(135deg, #9a3412 0%, #ea580c 100%);
+}
+.calm-status-hero.tier-warning .gauge-bar-fill { background: #fed7aa; }
+.calm-status-hero.tier-warning .calm-eyebrow { color: #ffedd5; }
+.calm-status-hero.tier-warning .calm-meta { color: #ffedd5; }
+
+.calm-status-hero.tier-critical {
+  background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);
+}
+.calm-status-hero.tier-critical .gauge-bar-fill { background: #fecaca; }
+.calm-status-hero.tier-critical .calm-eyebrow { color: #fee2e2; }
+.calm-status-hero.tier-critical .calm-meta { color: #fee2e2; }
 @media (max-width: 820px) {
   .calm-status-hero {
     grid-template-columns: 1fr;
