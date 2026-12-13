@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือเจ้าหน้าที่ & โครงสร้างข้อมูล | Officer Operations Manual</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <a href="about.html" style="font-size:0.84rem;font-weight:600;display:inline-block;margin-bottom:0.35rem;"
+             data-th="← กลับหน้าเกี่ยวกับโครงการ" data-en="← Back to About">
+            ← กลับหน้าเกี่ยวกับโครงการ
+          </a>
+          <h1 data-th="คู่มือเจ้าหน้าที่: การจัดเตรียมและอัปเดตข้อมูลแบบเรียลไทม์"
+              data-en="Officer Manual: Data Collection & Real-Time Operations">
+            คู่มือเจ้าหน้าที่: การจัดเตรียมและอัปเดตข้อมูลแบบเรียลไทม์
+          </h1>
+          <p data-th="ดาวน์โหลดไฟล์แม่แบบ CSV และทำตามขั้นตอนเพื่ออัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินขึ้นเว็บไซต์ภายใน 60 วินาที (ค่าใช้จ่าย 0 บาท)"
+             data-en="Download CSV templates and follow this guide to update shelters, flood-cut roads, and emergency alerts live on the portal within 60 seconds ($0 cost).">
+            ดาวน์โหลดไฟล์แม่แบบ CSV และทำตามขั้นตอนเพื่ออัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินขึ้นเว็บไซต์ภายใน 60 วินาที (ค่าใช้จ่าย 0 บาท)
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. Download 4 CSV Templates -->
+      <section class="card" id="templates">
+        <h2 style="margin:0 0 0.35rem;font-size:1.12rem;" data-th="1. ดาวน์โหลดไฟล์แม่แบบ CSV (เปิดได้ใน Excel / Google Sheets)" data-en="1. Download CSV Templates (Excel / Google Sheets Ready)">
+          1. ดาวน์โหลดไฟล์แม่แบบ CSV (เปิดได้ใน Excel / Google Sheets)
+        </h2>
+        <p style="margin:0 0 1rem;font-size:0.85rem;color:var(--text-muted);"
+           data-th="เลือกไฟล์แม่แบบด้านล่างเพื่อนำไปกรอกข้อมูลจริงของจังหวัดน่าน"
+           data-en="Use these 4 standardized CSV templates to collect official Nan province data.">
+          เลือกไฟล์แม่แบบด้านล่างเพื่อนำไปกรอกข้อมูลจริงของจังหวัดน่าน
+        </p>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <h3 data-th="🏫 ศูนย์พักพิง & โรงพยาบาล" data-en="🏫 Shelters & Hospitals">🏫 ศูนย์พักพิง & โรงพยาบาล</h3>
+            <p data-th="สำหรับหน้า evacuation.html — รองรับการอัปเดตสถานะเปิด/เต็ม และจำนวนผู้อพยพแบบเรียลไทม์"
+               data-en="Powers evacuation.html — live open/standby/full status and occupancy updates.">
+              สำหรับหน้า evacuation.html — รองรับการอัปเดตสถานะเปิด/เต็ม และจำนวนผู้อพยพแบบเรียลไทม์
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/shelters_template.csv" download class="btn btn-primary btn-sm">⬇ shelters_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="⚠️ จุดเสี่ยงถนนขาด & ทางเลี่ยง" data-en="⚠️ Flood-Cut Road Hazards">⚠️ จุดเสี่ยงถนนขาด & ทางเลี่ยง</h3>
+            <p data-th="สำหรับหน้า evacuation.html — เปิด/ปิดจุดถนนขาดด้วยคอลัมน์ active (TRUE/FALSE)"
+               data-en="Powers evacuation.html — toggle active road closures with TRUE/FALSE.">
+              สำหรับหน้า evacuation.html — เปิด/ปิดจุดถนนขาดด้วยคอลัมน์ active (TRUE/FALSE)
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/road_hazards_template.csv" download class="btn btn-primary btn-sm">⬇ road_hazards_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="🚨 ประกาศเตือนภัยเร่งด่วน" data-en="🚨 Emergency Notice Banner">🚨 ประกาศเตือนภัยเร่งด่วน</h3>
+            <p data-th="แถบประกาศด้านบนทุกหน้าเว็บ — เปิด/ปิดข้อความฉุกเฉิน (TH/EN) ได้ทันที"
+               data-en="Site-wide top announcement banner — publish urgent TH/EN warnings instantly.">
+              แถบประกาศด้านบนทุกหน้าเว็บ — เปิด/ปิดข้อความฉุกเฉิน (TH/EN) ได้ทันที
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/notice_template.csv" download class="btn btn-primary btn-sm">⬇ notice_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="🚩 หลักระดับน้ำท่วม (Flood Poles)" data-en="🚩 Flood Warning Poles">🚩 หลักระดับน้ำท่วม (Flood Poles)</h3>
+            <p data-th="สำหรับหน้า poles.html — พิกัดหลักฝั่งตะวันตก/ตะวันออก และค่าระดับเริ่มท่วมที่ N.1"
+               data-en="Powers poles.html — East/West bank pole coordinates and N.1 flood thresholds.">
+              สำหรับหน้า poles.html — พิกัดหลักฝั่งตะวันตก/ตะวันออก และค่าระดับเริ่มท่วมที่ N.1
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/flood_poles_template.csv" download class="btn btn-primary btn-sm">⬇ flood_poles_template.csv</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. One-Time Setup: Connect Google Sheets -->
+      <section class="card section-gap">
+        <h2 style="margin:0 0 0.65rem;font-size:1.12rem;" data-th="2. วิธีเชื่อมต่อ Google Sheets แบบเรียลไทม์ (ตั้งค่าครั้งเดียว ~5 นาที)" data-en="2. Connect Google Sheets for Real-Time Updates (5-Min One-Time Setup)">
+          2. วิธีเชื่อมต่อ Google Sheets แบบเรียลไทม์ (ตั้งค่าครั้งเดียว ~5 นาที)
+        </h2>
+
+        <div class="howto-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+          <div class="howto-step">
+            <div class="howto-num">1</div>
+            <div>
+              <h4 data-th="สร้าง Google Sheet 1 ไฟล์" data-en="Create 1 Google Sheet">สร้าง Google Sheet 1 ไฟล์</h4>
+              <p data-th="สร้าง 3 แท็บชื่อ Shelters, Road_Hazards, Notice แล้วนำเข้าไฟล์ CSV แม่แบบ และแชร์สิทธิ์ Editor ให้เฉพาะเจ้าหน้าที่"
+                 data-en="Create 3 tabs (Shelters, Road_Hazards, Notice), import the CSV templates, and grant Editor access only to authorized officers.">
+                สร้าง 3 แท็บชื่อ Shelters, Road_Hazards, Notice แล้วนำเข้าไฟล์ CSV แม่แบบ และแชร์สิทธิ์ Editor ให้เฉพาะเจ้าหน้าที่
+              </p>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="howto-num">2</div>
+            <div>
+              <h4 data-th="Publish to web เป็น CSV" data-en="Publish Each Tab as CSV">Publish to web เป็น CSV</h4>
+              <p data-th="ไปที่ File → Share → Publish to web เลือกทีละแท็บและเลือกรูปแบบเป็น Comma-separated values (.csv) แล้วคัดลอกลิงก์ทั้ง 3 แท็บ"
+                 data-en="Go to File → Share → Publish to web, pick each tab as Comma-separated values (.csv), and copy all 3 CSV URLs.">
+                ไปที่ File → Share → Publish to web เลือกทีละแท็บและเลือกรูปแบบเป็น Comma-separated values (.csv) แล้วคัดลอกลิงก์ทั้ง 3 แท็บ
+              </p>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="howto-num">3</div>
+            <div>
+              <h4 data-th="วางลิงก์ใน Cloudflare" data-en="Add URLs in Cloudflare">วางลิงก์ใน Cloudflare</h4>
+              <p data-th="เปิด Cloudflare → Worker → Settings → Variables and Secrets เพิ่มตัวแปร SHELTERS_CSV_URL, ROADS_CSV_URL, NOTICE_CSV_URL"
+                 data-en="In Cloudflare → Worker → Settings → Variables and Secrets, add SHELTERS_CSV_URL, ROADS_CSV_URL, and NOTICE_CSV_URL.">
+                เปิด Cloudflare → Worker → Settings → Variables and Secrets เพิ่มตัวแปร SHELTERS_CSV_URL, ROADS_CSV_URL, NOTICE_CSV_URL
+              </p>
+            </div>
+          </div>
+
+          <div class="howto-step">
+            <div class="howto-num">4</div>
+            <div>
+              <h4 data-th="แก้ไขจากมือถือ ขึ้นเว็บใน 60 วิ" data-en="Edit Anytime — Live in 60s">แก้ไขจากมือถือ ขึ้นเว็บใน 60 วิ</h4>
+              <p data-th="ทุกครั้งที่เจ้าหน้าที่แก้สถานะใน Google Sheet หน้าเว็บจริงจะอัปเดตอัตโนมัติภายใน 60 วินาทีโดยไม่ต้องแก้โค้ด"
+                 data-en="Every edit officers make in Google Sheets appears live on the website automatically within 60 seconds.">
+                ทุกครั้งที่เจ้าหน้าที่แก้สถานะใน Google Sheet หน้าเว็บจริงจะอัปเดตอัตโนมัติภายใน 60 วินาทีโดยไม่ต้องแก้โค้ด
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Live Operations Playbook -->
+      <section class="card section-gap">
+        <h2 style="margin:0 0 0.65rem;font-size:1.12rem;" data-th="3. แนวทางปฏิบัติสำหรับเจ้าหน้าที่ระหว่างเกิดอุทกภัย" data-en="3. Live Flood Operations Playbook">
+          3. แนวทางปฏิบัติสำหรับเจ้าหน้าที่ระหว่างเกิดอุทกภัย
+        </h2>
+        <div class="howto-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+          <div class="howto-step">
+            <div class="howto-num">🏫</div>
+            <div>
+              <h4 data-th="อัปเดตสถานะศูนย์พักพิง (แท็บ Shelters)" data-en="Update Shelter Status (Shelters Tab)">อัปเดตสถานะศูนย์พักพิง (แท็บ Shelters)</h4>
+              <p data-th="เปลี่ยนคอลัมน์ status เป็น open (เปิดรับ), standby (เตรียมพร้อม), full (เต็ม), หรือ closed (ปิด) และกรอกจำนวนผู้อพยพใน occupancy"
+                 data-en="Set status to open, standby, full, or closed, and update occupancy count (displays as occupancy / capacity).">
+                เปลี่ยนคอลัมน์ status เป็น open (เปิดรับ), standby (เตรียมพร้อม), full (เต็ม), หรือ closed (ปิด) และกรอกจำนวนผู้อพยพใน occupancy
+              </p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">⚠️</div>
+            <div>
+              <h4 data-th="แจ้งถนนขาด / ปิดจราจร (แท็บ Road_Hazards)" data-en="Report Flood-Cut Roads (Road_Hazards Tab)">แจ้งถนนขาด / ปิดจราจร (แท็บ Road_Hazards)</h4>
+              <p data-th="เพิ่มแถวใหม่พร้อม lat, lng จาก Google Maps และระบุ severity (impassable / high_vehicle_only / caution) เมื่อน้ำลดให้เปลี่ยน active เป็น FALSE"
+                 data-en="Add a row with Google Maps lat/lng and severity (impassable / high_vehicle_only / caution). Flip active to FALSE once road reopens.">
+                เพิ่มแถวใหม่พร้อม lat, lng จาก Google Maps และระบุ severity (impassable / high_vehicle_only / caution) เมื่อน้ำลดให้เปลี่ยน active เป็น FALSE
+              </p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">🚨</div>
+            <div>
+              <h4 data-th="เปิดแถบประกาศฉุกเฉิน (แท็บ Notice)" data-en="Trigger Emergency Banner (Notice Tab)">เปิดแถบประกาศฉุกเฉิน (แท็บ Notice)</h4>
+              <p data-th="แถวที่ 2 ตั้ง active = TRUE, level = warn (แถบสีส้มเตือนภัย) หรือ info แล้วพิมพ์หัวข้อและข้อความ — ตั้ง FALSE เมื่อเหตุการณ์ปกติ"
+                 data-en="Row 2: set active = TRUE, level = warn (orange alert) or info, enter title/message — set FALSE to hide.">
+                แถวที่ 2 ตั้ง active = TRUE, level = warn (แถบสีส้มเตือนภัย) หรือ info แล้วพิมพ์หัวข้อและข้อความ — ตั้ง FALSE เมื่อเหตุการณ์ปกติ
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Column Schema Reference Tables -->
+      <section class="card section-gap">
+        <h2 style="margin:0 0 0.75rem;font-size:1.12rem;" data-th="4. คำอธิบายคอลัมน์ข้อมูล (Column Reference)" data-en="4. Column Schema Reference">
+          4. คำอธิบายคอลัมน์ข้อมูล (Column Reference)
+        </h2>
+
+        <h3 style="margin:0 0 0.45rem;font-size:0.96rem;color:var(--navy);" data-th="🏫 ตาราง Shelters (shelters_template.csv)" data-en="🏫 Shelters Table (shelters_template.csv)">
+          🏫 ตาราง Shelters (shelters_template.csv)
+        </h3>
+        <div class="table-wrap" style="margin-bottom:1.15rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="คอลัมน์" data-en="Column">คอลัมน์</th>
+                <th data-th="ค่าที่รองรับ / รูปแบบ" data-en="Allowed Values / Format">ค่าที่รองรับ / รูปแบบ</th>
+                <th data-th="ตัวอย่าง" data-en="Example">ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>id</code></td><td data-th="รหัสไม่ซ้ำ (SH=ศูนย์พักพิง, HP=โรงพยาบาล)" data-en="Unique ID (SH=Shelter, HP=Hospital)">รหัสไม่ซ้ำ (SH=ศูนย์พักพิง, HP=โรงพยาบาล)</td><td><code>SH01</code>, <code>HP01</code></td></tr>
+              <tr><td><code>type</code></td><td><code>shelter</code> | <code>hospital</code></td><td><code>shelter</code></td></tr>
+              <tr><td><code>name_th</code> / <code>name_en</code></td><td data-th="ชื่อสถานที่ภาษาไทย / อังกฤษ" data-en="Official Thai / English name">ชื่อสถานที่ภาษาไทย / อังกฤษ</td><td>โรงเรียนสตรีศรีน่าน</td></tr>
+              <tr><td><code>lat</code> / <code>lng</code></td><td data-th="พิกัดทศนิยม WGS84 (คัดลอกจาก Google Maps)" data-en="WGS84 decimal degrees (from Google Maps)">พิกัดทศนิยม WGS84 (คัดลอกจาก Google Maps)</td><td><code>18.7848</code>, <code>100.7689</code></td></tr>
+              <tr><td><code>status</code></td><td><code>open</code> | <code>standby</code> | <code>full</code> | <code>closed</code></td><td><code>open</code></td></tr>
+              <tr><td><code>capacity</code> / <code>occupancy</code></td><td data-th="ความจุสูงสุด / จำนวนผู้อพยพปัจจุบัน (คน)" data-en="Max capacity / current evacuees (integer)">ความจุสูงสุด / จำนวนผู้อพยพปัจจุบัน (คน)</td><td><code>400</code> / <code>120</code></td></tr>
+              <tr><td><code>phone</code></td><td data-th="เบอร์โทรศัพท์ติดต่อ (กดโทรออกได้ทันที)" data-en="Direct contact phone (1-tap call)">เบอร์โทรศัพท์ติดต่อ (กดโทรออกได้ทันที)</td><td><code>054-710-374</code></td></tr>
+              <tr><td><code>facilities</code></td><td data-th="คั่นด้วย | เช่น food|water|medical|wheelchair|pets" data-en="Pipe-separated: food|water|medical|wheelchair|pets">คั่นด้วย | เช่น food|water|medical|wheelchair|pets</td><td><code>food|water|wheelchair</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:0 0 0.45rem;font-size:0.96rem;color:var(--navy);" data-th="⚠️ ตาราง Road_Hazards (road_hazards_template.csv)" data-en="⚠️ Road_Hazards Table (road_hazards_template.csv)">
+          ⚠️ ตาราง Road_Hazards (road_hazards_template.csv)
+        </h3>
+        <div class="table-wrap" style="margin-bottom:1.15rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="คอลัมน์" data-en="Column">คอลัมน์</th>
+                <th data-th="ค่าที่รองรับ / รูปแบบ" data-en="Allowed Values / Format">ค่าที่รองรับ / รูปแบบ</th>
+                <th data-th="ตัวอย่าง" data-en="Example">ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>id</code></td><td data-th="รหัสจุดเสี่ยงไม่ซ้ำ" data-en="Unique hazard ID">รหัสจุดเสี่ยงไม่ซ้ำ</td><td><code>RD01</code></td></tr>
+              <tr><td><code>severity</code></td><td><code>impassable</code> | <code>high_vehicle_only</code> | <code>caution</code></td><td><code>impassable</code></td></tr>
+              <tr><td><code>n1_cut_m</code></td><td data-th="ระดับน้ำสถานี N.1 ที่เริ่มตัดขาด (ม.)" data-en="Station N.1 level when road floods (m)">ระดับน้ำสถานี N.1 ที่เริ่มตัดขาด (ม.)</td><td><code>7.10</code></td></tr>
+              <tr><td><code>detour_th</code> / <code>detour_en</code></td><td data-th="เส้นทางเลี่ยงแนะนำ" data-en="Recommended detour">เส้นทางเลี่ยงแนะนำ</td><td>เลี่ยงใช้ถนนมหายศ</td></tr>
+              <tr><td><code>active</code></td><td><code>TRUE</code> (แสดงบนแผนที่) | <code>FALSE</code> (ซ่อน)</td><td><code>TRUE</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin:0 0 0.45rem;font-size:0.96rem;color:var(--navy);" data-th="🚩 ตาราง Flood Poles (flood_poles_template.csv)" data-en="🚩 Flood Poles Table (flood_poles_template.csv)">
+          🚩 ตาราง Flood Poles (flood_poles_template.csv)
+        </h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="คอลัมน์" data-en="Column">คอลัมน์</th>
+                <th data-th="ค่าที่รองรับ / รูปแบบ" data-en="Allowed Values / Format">ค่าที่รองรับ / รูปแบบ</th>
+                <th data-th="ตัวอย่าง" data-en="Example">ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>pole_id</code></td><td data-th="รหัสหลัก (E=ฝั่งตะวันออก, W=ฝั่งตะวันตก)" data-en="Pole ID (E=East bank, W=West bank)">รหัสหลัก (E=ฝั่งตะวันออก, W=ฝั่งตะวันตก)</td><td><code>E01</code>, <code>W01</code></td></tr>
+              <tr><td><code>bank</code></td><td><code>east</code> | <code>west</code></td><td><code>east</code></td></tr>
+              <tr><td><code>base_level_msl</code> / <code>max_flood_level_msl</code></td><td data-th="ค่าระดับฐานหลัก / น้ำสูงสุดปี 67 (ม.รทก.)" data-en="Ground / 2024 peak elevation (m MSL)">ค่าระดับฐานหลัก / น้ำสูงสุดปี 67 (ม.รทก.)</td><td><code>198.85</code> / <code>201.30</code></td></tr>
+              <tr><td><code>n1_threshold_m</code></td><td data-th="ระดับน้ำสถานี N.1 ที่น้ำเริ่มถึงฐานหลัก (ม.)" data-en="Station N.1 level when water reaches base (m)">ระดับน้ำสถานี N.1 ที่น้ำเริ่มถึงฐานหลัก (ม.)</td><td><code>6.40</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './assets/js/core/layout.js';
+    initLayout('about');
+  </script>
+</body>
+</html>

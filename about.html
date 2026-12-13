@@ -87,73 +87,23 @@
         </div>
       </section>
 
-      <!-- Officer Data Collection Templates -->
+      <!-- Officer Manual & Data Input Link -->
       <section class="card section-gap" id="officer-templates">
-        <h2 style="margin:0 0 0.35rem;font-size:1.15rem;" data-th="📋 แบบฟอร์มโครงสร้างข้อมูลสำหรับเจ้าหน้าที่ (Officer CSV Templates)" data-en="📋 Officer Data Collection CSV Templates">
-          📋 แบบฟอร์มโครงสร้างข้อมูลสำหรับเจ้าหน้าที่ (Officer CSV Templates)
-        </h2>
-        <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-muted);"
-           data-th="ดาวน์โหลดไฟล์ CSV ด้านล่างเพื่อเปิดกรอกใน Excel หรือ Google Sheets เมื่อกรอกพิกัด (Lat/Lng) และข้อมูลครบถ้วน สามารถส่งให้ผู้ดูแลระบบแปลงเป็น GeoJSON ขึ้นเว็บไซต์ได้ทันทีโดยไม่ต้องแก้โค้ด"
-           data-en="Download the CSV templates below (open in Excel or Google Sheets). Once officers fill coordinates and details, run the included converter script to publish live GeoJSON with zero code changes.">
-          ดาวน์โหลดไฟล์ CSV ด้านล่างเพื่อเปิดกรอกใน Excel หรือ Google Sheets เมื่อกรอกพิกัด (Lat/Lng) และข้อมูลครบถ้วน สามารถส่งให้ผู้ดูแลระบบแปลงเป็น GeoJSON ขึ้นเว็บไซต์ได้ทันทีโดยไม่ต้องแก้โค้ด
-        </p>
-
-        <div class="download-grid">
-          <div class="download-card">
-            <h3 data-th="🏫 แบบฟอร์มศูนย์พักพิง & โรงพยาบาล" data-en="🏫 Shelters & Hospitals CSV">🏫 แบบฟอร์มศูนย์พักพิง & โรงพยาบาล</h3>
-            <p data-th="คอลัมน์: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes"
-               data-en="Columns: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes">
-              คอลัมน์: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <h2 style="margin:0 0 0.3rem;font-size:1.12rem;" data-th="📋 คู่มือสำหรับเจ้าหน้าที่ (Officer Operations Manual)" data-en="📋 Officer Operations Manual & Data Input">
+              📋 คู่มือสำหรับเจ้าหน้าที่ (Officer Operations Manual)
+            </h2>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-muted);"
+               data-th="หน้าคู่มือเฉพาะสำหรับเจ้าหน้าที่ท้องถิ่นและ ปภ. รวมไฟล์แม่แบบ CSV คำอธิบายคอลัมน์ และวิธีเชื่อม Google Sheets เพื่ออัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินแบบเรียลไทม์"
+               data-en="Dedicated guide for local officers & DDPM: CSV templates, column schemas, and 5-minute Google Sheets setup for real-time shelter, road-hazard, and alert updates.">
+              หน้าคู่มือเฉพาะสำหรับเจ้าหน้าที่ท้องถิ่นและ ปภ. รวมไฟล์แม่แบบ CSV คำอธิบายคอลัมน์ และวิธีเชื่อม Google Sheets เพื่ออัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินแบบเรียลไทม์
             </p>
-            <div class="download-links">
-              <a href="assets/data/templates/shelters_template.csv" download class="btn btn-primary btn-sm">⬇ shelters_template.csv</a>
-            </div>
           </div>
-
-          <div class="download-card">
-            <h3 data-th="⚠️ แบบฟอร์มจุดเสี่ยงถนนขาด" data-en="⚠️ Flood-Cut Road Hazards CSV">⚠️ แบบฟอร์มจุดเสี่ยงถนนขาด</h3>
-            <p data-th="คอลัมน์: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en"
-               data-en="Columns: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en">
-              คอลัมน์: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en
-            </p>
-            <div class="download-links">
-              <a href="assets/data/templates/road_hazards_template.csv" download class="btn btn-primary btn-sm">⬇ road_hazards_template.csv</a>
-            </div>
-          </div>
-
-          <div class="download-card">
-            <h3 data-th="🚩 แบบฟอร์มหลักระดับน้ำท่วม" data-en="🚩 Flood Warning Poles CSV">🚩 แบบฟอร์มหลักระดับน้ำท่วม</h3>
-            <p data-th="คอลัมน์: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url"
-               data-en="Columns: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url">
-              คอลัมน์: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url
-            </p>
-            <div class="download-links">
-              <a href="assets/data/templates/flood_poles_template.csv" download class="btn btn-primary btn-sm">⬇ flood_poles_template.csv</a>
-            </div>
-          </div>
-
-          <div class="download-card">
-            <h3 data-th="🚨 แบบฟอร์มประกาศเตือนภัย (Notice)" data-en="🚨 Emergency Notice Banner CSV">🚨 แบบฟอร์มประกาศเตือนภัย (Notice)</h3>
-            <p data-th="คอลัมน์: active, level (info/warn), title_th, message_th, title_en, message_en"
-               data-en="Columns: active, level (info/warn), title_th, message_th, title_en, message_en">
-              คอลัมน์: active, level (info/warn), title_th, message_th, title_en, message_en
-            </p>
-            <div class="download-links">
-              <a href="assets/data/templates/notice_template.csv" download class="btn btn-primary btn-sm">⬇ notice_template.csv</a>
-            </div>
-          </div>
-
-          <div class="download-card">
-            <h3 data-th="📖 คู่มือเชื่อมต่อ Google Sheets แบบเรียลไทม์" data-en="📖 Real-Time Google Sheets Setup Guide">📖 คู่มือเชื่อมต่อ Google Sheets แบบเรียลไทม์</h3>
-            <p data-th="วิธีเชื่อม Google Sheets ให้เจ้าหน้าที่อัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินขึ้นเว็บภายใน 60 วินาที"
-               data-en="5-minute setup guide to connect Google Sheets so officers can update shelters, road cuts, and alerts live within 60 seconds.">
-              วิธีเชื่อม Google Sheets ให้เจ้าหน้าที่อัปเดตศูนย์พักพิง จุดถนนขาด และประกาศฉุกเฉินขึ้นเว็บภายใน 60 วินาที
-            </p>
-            <div class="download-links">
-              <a href="docs/OFFICER_REALTIME_GUIDE.md" download class="btn btn-outline btn-sm">⬇ OFFICER_REALTIME_GUIDE.md</a>
-              <a href="docs/DATA_COLLECTION_SCHEMA.md" download class="btn btn-outline btn-sm">⬇ Schema Guide</a>
-            </div>
-          </div>
+          <a href="officer-guide.html" class="btn btn-primary"
+             data-th="เปิดคู่มือเจ้าหน้าที่และดาวน์โหลดแม่แบบ →" data-en="Open Officer Manual & Templates →">
+            เปิดคู่มือเจ้าหน้าที่และดาวน์โหลดแม่แบบ →
+          </a>
         </div>
       </section>
     </div>
