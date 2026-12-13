@@ -65,11 +65,23 @@ function makeEvacIcon(layer) {
 function renderSampleNotice() {
   const mount = document.getElementById('sample-evac-notice');
   if (!mount) return;
+  const isEn = getLang() === 'en';
+  if (datasetMeta?.source === 'google-sheets-live') {
+    mount.innerHTML = `
+      <div class="notice-banner" role="status" style="background:#ecfdf5;border-color:#bbf7d0;color:#166534;">
+        <span style="font-size:1.05rem;">🟢</span>
+        <div>
+          <strong>${isEn ? 'Live Officer Operations Feed Active' : 'เชื่อมต่อข้อมูลเรียลไทม์จากเจ้าหน้าที่แล้ว'}</strong>
+          <span>${isEn ? 'Updated automatically from Google Sheets (60-second edge refresh).' : 'อัปเดตสถานะศูนย์พักพิงและจุดถนนขาดอัตโนมัติจาก Google Sheets ทุก 60 วินาที'}</span>
+        </div>
+      </div>
+    `;
+    return;
+  }
   if (!datasetMeta?.sample) {
     mount.innerHTML = '';
     return;
   }
-  const isEn = getLang() === 'en';
   mount.innerHTML = `
     <div class="notice-banner warn" role="status">
       <span style="font-size:1.1rem;">📋</span>
@@ -168,13 +180,18 @@ function renderTables() {
           : isEn ? '🏫 Shelter' : '🏫 ศูนย์พักพิง';
       const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
       const tel = p.phone ? `<a href="tel:${p.phone.replace(/[^0-9+]/g, '')}">${p.phone}</a>` : '-';
+      const capText = p.capacity
+        ? p.occupancy > 0
+          ? `${p.occupancy.toLocaleString()} / ${p.capacity.toLocaleString()}`
+          : p.capacity.toLocaleString()
+        : '-';
       return `
         <tr>
           <td><a href="#" data-locate-evac="${p.id}"><strong>${p.id}</strong></a></td>
           <td>${name}</td>
           <td>${typeLabel}</td>
           <td>${statusBadge(p.status)}</td>
-          <td>${p.capacity ? p.capacity.toLocaleString() : '-'}</td>
+          <td>${capText}</td>
           <td>${tel}</td>
           <td>
             <a href="${gmaps}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🧭</a>
@@ -337,12 +354,27 @@ function wireEvents() {
   });
 }
 
+async function loadEvacuationGeoJson() {
+  try {
+    const liveRes = await fetch('/api/evacuation', { headers: { Accept: 'application/json' } });
+    if (liveRes.ok) {
+      const liveGeo = await liveRes.json();
+      if (liveGeo?.configured && Array.isArray(liveGeo.features)) {
+        return liveGeo;
+      }
+    }
+  } catch {
+    // Fall back to static GeoJSON locally or if live sheet unavailable
+  }
+  const res = await fetch('assets/data/evacuation_data.geojson', { cache: 'no-cache' });
+  return res.json();
+}
+
 async function boot() {
   initMap();
   wireEvents();
 
-  const res = await fetch('assets/data/evacuation_data.geojson');
-  const geo = await res.json();
+  const geo = await loadEvacuationGeoJson();
   allFeatures = geo.features || [];
   datasetMeta = geo.metadata || {};
 

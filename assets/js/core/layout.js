@@ -102,9 +102,23 @@ async function loadNoticeBanner() {
   const mount = document.getElementById('notice-mount');
   if (!mount) return;
   try {
-    const res = await fetch('assets/data/notice.json', { cache: 'no-cache' });
-    if (!res.ok) return;
-    const data = await res.json();
+    let data = null;
+    try {
+      const liveRes = await fetch('/api/notice', { headers: { Accept: 'application/json' } });
+      if (liveRes.ok) {
+        const liveData = await liveRes.json();
+        if (liveData?.configured) data = liveData;
+      }
+    } catch {
+      // Fall back to local static notice.json
+    }
+
+    if (!data) {
+      const res = await fetch('assets/data/notice.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      data = await res.json();
+    }
+
     if (!data.active) {
       mount.innerHTML = '';
       return;
@@ -114,7 +128,7 @@ async function loadNoticeBanner() {
     const cls = data.level === 'warn' ? 'notice-banner warn' : 'notice-banner';
     mount.innerHTML = `
       <div class="${cls}" role="status">
-        <span style="font-size:1.15rem;">ℹ️</span>
+        <span style="font-size:1.15rem;">${data.level === 'warn' ? '🚨' : 'ℹ️'}</span>
         <div>
           <strong>${copy.title}</strong>
           <span>${copy.message}</span>
