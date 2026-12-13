@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบเตือนภัยและข้อมูลน้ำท่วมเมืองน่าน | Nan Flood Watch v2</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+
+      <!-- Hero + Live Station N.1 Gauge Widget -->
+      <section class="gauge-hero" aria-label="Station N.1 Live Status">
+        <div>
+          <span class="hero-eyebrow" data-th="ระบบเตือนภัยน้ำท่วมเขตเมือง จังหวัดน่าน" data-en="Nan Urban Flood Warning System">
+            ระบบเตือนภัยน้ำท่วมเขตเมือง จังหวัดน่าน
+          </span>
+          <h1 data-th="เชื่อมระดับน้ำสถานี N.1 สู่ความลึกน้ำท่วมหน้าบ้านคุณ"
+              data-en="Translate Station N.1 river level to street-level flood depth">
+            เชื่อมระดับน้ำสถานี N.1 สู่ความลึกน้ำท่วมหน้าบ้านคุณ
+          </h1>
+          <p data-th="ตรวจสอบประวัติเครื่องหมายระดับน้ำท่วม 1,185 จุดทั่วเมืองน่าน วางแผนเฝ้าระวังและอพยพด้วยข้อมูลอ้างอิงจากสถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ"
+             data-en="Explore 1,185 surveyed flood marks across Mueang Nan and translate Station N.1 forecasts into expected local water depth.">
+            ตรวจสอบประวัติเครื่องหมายระดับน้ำท่วม 1,185 จุดทั่วเมืองน่าน วางแผนเฝ้าระวังและอพยพด้วยข้อมูลอ้างอิงจากสถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+            <a href="marks.html" class="btn btn-primary" data-th="เปิดแผนที่เครื่องหมายระดับน้ำ →" data-en="Open Flood Marks Map →">
+              เปิดแผนที่เครื่องหมายระดับน้ำ →
+            </a>
+          </div>
+        </div>
+
+        <div class="gauge-widget" id="n1-widget">
+          <div class="gauge-widget-top">
+            <span data-th="สถานี N.1 สะพานพัฒนาภาคเหนือ" data-en="Station N.1 Phatthana Phak Nuea Bridge">
+              สถานี N.1 สะพานพัฒนาภาคเหนือ
+            </span>
+            <span class="status-pill normal" id="n1-status-pill">...</span>
+          </div>
+          <div class="gauge-reading">
+            <span class="val" id="n1-level-val">--.--</span>
+            <span class="unit" data-th="ม. (ระดับน้ำ)" data-en="m (water level)">ม. (ระดับน้ำ)</span>
+          </div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill" id="n1-bar-fill" style="width:0%"></div>
+          </div>
+          <div class="gauge-meta">
+            <span id="n1-critical-label" data-th="ระดับตลิ่ง/วิกฤต: 7.00 ม." data-en="Critical bankfull: 7.00 m">ระดับตลิ่ง/วิกฤต: 7.00 ม.</span>
+            <span id="n1-updated-label">--</span>
+          </div>
+          <div style="margin-top:0.55rem;font-size:0.74rem;color:#93c5fd;" id="n1-source-note"></div>
+        </div>
+      </section>
+
+      <!-- Modules Grid -->
+      <section class="section-gap">
+        <div class="page-header" style="margin-bottom:0.85rem;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;font-weight:600;color:var(--navy);" data-th="โมดูลข้อมูลและเครื่องมือเฝ้าระวัง" data-en="Flood Information Modules">
+              โมดูลข้อมูลและเครื่องมือเฝ้าระวัง
+            </h2>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <a class="module-card" href="marks.html">
+            <div>
+              <div class="module-icon">💧</div>
+              <h3 data-th="เครื่องหมายระดับน้ำท่วม (Flood Marks)" data-en="Flood Marks (Surveyed Depth)">
+                เครื่องหมายระดับน้ำท่วม (Flood Marks)
+              </h3>
+              <p data-th="แผนที่และตารางค้นหาจุดสำรวจระดับน้ำท่วม 1,185 จุด แบ่ง 5 ระดับความลึก พร้อมรูปถ่าย ลิงก์นำทาง และดาวน์โหลดการ์ด JPG"
+                 data-en="Interactive map & searchable table of 1,185 surveyed flood marks across 5 depth classes, with photos, directions, and printable JPG cards.">
+                แผนที่และตารางค้นหาจุดสำรวจระดับน้ำท่วม 1,185 จุด แบ่ง 5 ระดับความลึก พร้อมรูปถ่าย ลิงก์นำทาง และดาวน์โหลดการ์ด JPG
+              </p>
+            </div>
+            <div class="module-foot">
+              <span data-th="เปิดใช้งาน →" data-en="Open Module →">เปิดใช้งาน →</span>
+              <span class="tag live">Live · 1,185</span>
+            </div>
+          </a>
+
+          <div class="module-card coming-soon" id="poles">
+            <div>
+              <div class="module-icon">🚩</div>
+              <h3 data-th="หลักระดับน้ำท่วม (Flood Poles)" data-en="Flood Warning Poles">
+                หลักระดับน้ำท่วม (Flood Poles)
+              </h3>
+              <p data-th="ตำแหน่งหลักระดับน้ำฝั่งตะวันออก-ตะวันตก พร้อมคำนวณความลึกคาดการณ์ตามระดับน้ำสถานี N.1 แบบเรียลไทม์"
+                 data-en="Reference concrete poles grouped by river bank with live/forecast depth calculated from Station N.1.">
+                ตำแหน่งหลักระดับน้ำฝั่งตะวันออก-ตะวันตก พร้อมคำนวณความลึกคาดการณ์ตามระดับน้ำสถานี N.1 แบบเรียลไทม์
+              </p>
+            </div>
+            <div class="module-foot">
+              <span style="color:var(--text-muted);" data-th="เฟส 3 (รอข้อมูลหลักระดับน้ำ)" data-en="Phase 3 (Awaiting pole survey)">เฟส 3 (รอข้อมูลหลักระดับน้ำ)</span>
+              <span class="tag">Phase 3</span>
+            </div>
+          </div>
+
+          <div class="module-card coming-soon" id="risk">
+            <div>
+              <div class="module-icon">🗺️</div>
+              <h3 data-th="แผนที่เสี่ยงภัย & เช็กพิกัดบ้านฉัน" data-en="Hazard Maps & My Location Check">
+                แผนที่เสี่ยงภัย & เช็กพิกัดบ้านฉัน
+              </h3>
+              <p data-th="แถบเลื่อนจำลองระดับน้ำ N.1 คลิกตรวจสอบความลึกหน้าบ้าน แผนที่เสี่ยงภัย 7 ระดับ และศูนย์ดาวน์โหลด GeoJSON/ZIP"
+                 data-en="Interactive N.1 slider, click-my-location depth lookup, 7-level risk zones, and printable map/GeoJSON downloads.">
+                แถบเลื่อนจำลองระดับน้ำ N.1 คลิกตรวจสอบความลึกหน้าบ้าน แผนที่เสี่ยงภัย 7 ระดับ และศูนย์ดาวน์โหลด GeoJSON/ZIP
+              </p>
+            </div>
+            <div class="module-foot">
+              <span style="color:var(--text-muted);" data-th="เฟส 4 (เชื่อมข้อมูล v1)" data-en="Phase 4 (Migrating v1 layers)">เฟส 4 (เชื่อมข้อมูล v1)</span>
+              <span class="tag">Phase 4</span>
+            </div>
+          </div>
+
+          <div class="module-card coming-soon" id="evac">
+            <div>
+              <div class="module-icon">🏥</div>
+              <h3 data-th="ศูนย์พักพิงและเส้นทางอพยพ" data-en="Shelters & Evacuation Routes">
+                ศูนย์พักพิงและเส้นทางอพยพ
+              </h3>
+              <p data-th="ค้นหาศูนย์พักพิงและโรงพยาบาลใกล้ที่สุดจากตำแหน่งของคุณ พร้อมจุดเสี่ยงน้ำท่วมตัดขาดเส้นทาง"
+                 data-en="Find nearest open shelters and hospitals from your GPS location, plus flood-cut road warnings.">
+                ค้นหาศูนย์พักพิงและโรงพยาบาลใกล้ที่สุดจากตำแหน่งของคุณ พร้อมจุดเสี่ยงน้ำท่วมตัดขาดเส้นทาง
+              </p>
+            </div>
+            <div class="module-foot">
+              <span style="color:var(--text-muted);" data-th="เฟส 5 (รอข้อมูลศูนย์พักพิง)" data-en="Phase 5 (Awaiting shelter data)">เฟส 5 (รอข้อมูลศูนย์พักพิง)</span>
+              <span class="tag">Phase 5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Strip -->
+      <section class="card section-gap">
+        <h2 style="margin:0;font-size:1.1rem;" data-th="วิธีใช้งานระบบ (จากระดับน้ำ N.1 สู่พื้นที่ของคุณ)" data-en="How It Works (From Station N.1 to Your Street)">
+          วิธีใช้งานระบบ (จากระดับน้ำ N.1 สู่พื้นที่ของคุณ)
+        </h2>
+        <div class="howto-grid">
+          <div class="howto-step">
+            <div class="howto-num">1</div>
+            <div>
+              <h4 data-th="ติดตามระดับน้ำ N.1" data-en="Check Station N.1">ติดตามระดับน้ำ N.1</h4>
+              <p data-th="ดูระดับน้ำปัจจุบันและค่าคาดการณ์ที่สะพานพัฒนาภาคเหนือ" data-en="View live level and official forecasts at Phatthana Phak Nuea Bridge.">ดูระดับน้ำปัจจุบันและค่าคาดการณ์ที่สะพานพัฒนาภาคเหนือ</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">2</div>
+            <div>
+              <h4 data-th="ค้นหาชุมชนของคุณ" data-en="Locate Your Community">ค้นหาชุมชนของคุณ</h4>
+              <p data-th="เลือกพื้นที่หรือกดจุดบนแผนที่เครื่องหมายระดับน้ำ" data-en="Filter by sub-district/community or click a marker on the map.">เลือกพื้นที่หรือกดจุดบนแผนที่เครื่องหมายระดับน้ำ</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">3</div>
+            <div>
+              <h4 data-th="ดูความลึกและภาพถ่าย" data-en="Inspect Depth & Photo">ดูความลึกและภาพถ่าย</h4>
+              <p data-th="ตรวจสอบความสูงน้ำจากพื้นถนนพร้อมรูปถ่ายภาคสนามจริง" data-en="See recorded depth above road level with field verification photos.">ตรวจสอบความสูงน้ำจากพื้นถนนพร้อมรูปถ่ายภาคสนามจริง</p>
+            </div>
+          </div>
+          <div class="howto-step">
+            <div class="howto-num">4</div>
+            <div>
+              <h4 data-th="แชร์การ์ดหรือนำทาง" data-en="Share Card or Navigate">แชร์การ์ดหรือนำทาง</h4>
+              <p data-th="ดาวน์โหลดการ์ด JPG แชร์ใน LINE/Facebook หรือเปิด Google Maps" data-en="Download a JPG certificate card for LINE/Facebook or open Google Maps.">ดาวน์โหลดการ์ด JPG แชร์ใน LINE/Facebook หรือเปิด Google Maps</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="assets/js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เครื่องหมายระดับน้ำท่วมเมืองน่าน | Nan Flood Marks</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet + MarkerCluster -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="เครื่องหมายระดับน้ำท่วมเมืองน่าน (Flood Marks 2024)"
+              data-en="Mueang Nan Flood Marks (2024 Survey)">
+            เครื่องหมายระดับน้ำท่วมเมืองน่าน (Flood Marks 2024)
+          </h1>
+          <p data-th="ระดับความลึกน้ำท่วมสูงสุดเหนือพื้นถนนจากการสำรวจภาคสนาม · อ้างอิงสถานี N.1 สูงสุด 8.85 ม."
+             data-en="Field-surveyed maximum flood depth above road surface · Reference peak: Station N.1 = 8.85 m">
+            ระดับความลึกน้ำท่วมสูงสุดเหนือพื้นถนนจากการสำรวจภาคสนาม · อ้างอิงสถานี N.1 สูงสุด 8.85 ม.
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv"
+                  data-th="⬇ ดาวน์โหลด CSV (ตามตัวกรอง)" data-en="⬇ Export Filtered CSV">
+            ⬇ ดาวน์โหลด CSV (ตามตัวกรอง)
+          </button>
+          <a href="assets/data/flood_marks_2024.geojson" download class="btn btn-outline btn-sm"
+             data-th="⬇ GeoJSON ทั้งหมด" data-en="⬇ Full GeoJSON">
+            ⬇ GeoJSON ทั้งหมด
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="จุดที่แสดงผล" data-en="Visible Marks">จุดที่แสดงผล</div>
+          <div class="kpi-value" id="kpi-count">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="ความลึกเฉลี่ย" data-en="Average Depth">ความลึกเฉลี่ย</div>
+          <div class="kpi-value" id="kpi-avg">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="ความลึกสูงสุด" data-en="Max Depth">ความลึกสูงสุด</div>
+          <div class="kpi-value" id="kpi-max">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-th="จุดลึกกว่า 150 ซม." data-en="Marks > 150 cm">จุดลึกกว่า 150 ซม.</div>
+          <div class="kpi-value" id="kpi-deep">--</div>
+        </div>
+      </div>
+
+      <!-- Filters + Map Card -->
+      <section class="card">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="filter-area" data-th="องค์กรปกครองส่วนท้องถิ่น / ตำบล" data-en="Administrative Area">องค์กรปกครองส่วนท้องถิ่น / ตำบล</label>
+            <select id="filter-area"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-community" data-th="ชุมชน / หมู่บ้าน" data-en="Community / Village">ชุมชน / หมู่บ้าน</label>
+            <select id="filter-community"></select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-search" data-th="ค้นหารหัสหรือชื่อสถานที่" data-en="Search code or place">ค้นหารหัสหรือชื่อสถานที่</label>
+            <input type="search" id="filter-search" placeholder="เช่น NAN24_0010, บ้านศรีบุญเรือง..." />
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-filters"
+                  data-th="ล้างตัวกรอง" data-en="Reset">ล้างตัวกรอง</button>
+        </div>
+
+        <div class="depth-chips" id="depth-chips" aria-label="Filter by depth class"></div>
+
+        <div class="map-wrap">
+          <div id="marks-map"></div>
+        </div>
+      </section>
+
+      <!-- Searchable Table Card -->
+      <section class="card section-gap">
+        <div class="table-controls">
+          <h2 style="margin:0;font-size:1.1rem;" data-th="ตารางข้อมูลเครื่องหมายระดับน้ำท่วม" data-en="Flood Marks Directory">
+            ตารางข้อมูลเครื่องหมายระดับน้ำท่วม
+          </h2>
+          <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;">
+            <label for="page-size" data-th="แสดงต่อหน้า:" data-en="Rows:">แสดงต่อหน้า:</label>
+            <select id="page-size" style="padding:0.3rem 0.5rem;border:1px solid var(--border);border-radius:6px;">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="code" data-th="รหัส ↕" data-en="Code ↕">รหัส ↕</th>
+                <th data-sort="tambon" data-th="พื้นที่ ↕" data-en="Area ↕">พื้นที่ ↕</th>
+                <th data-sort="community" data-th="ชุมชน / หมู่บ้าน ↕" data-en="Community ↕">ชุมชน / หมู่บ้าน ↕</th>
+                <th data-sort="depth_cm" data-th="ความลึก (ซม.) ↕" data-en="Depth (cm) ↕">ความลึก (ซม.) ↕</th>
+                <th data-th="พิกัด" data-en="Coordinates">พิกัด</th>
+                <th data-th="จัดการ" data-en="Actions">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="marks-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <div id="table-info">--</div>
+          <div class="page-btns">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-prev">←</button>
+            <span id="page-indicator">1 / 1</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-next">→</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Printable / Shareable Flood Mark Certificate Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-box">
+      <div class="modal-toolbar">
+        <strong id="cert-modal-title" data-th="การ์ดข้อมูลเครื่องหมายระดับน้ำท่วม" data-en="Flood Mark Certificate Card">
+          การ์ดข้อมูลเครื่องหมายระดับน้ำท่วม
+        </strong>
+        <div style="display:flex;gap:0.45rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-download-jpg"
+                  data-th="⬇ ดาวน์โหลด JPG" data-en="⬇ Download JPG">
+            ⬇ ดาวน์โหลด JPG
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-close-modal">✕</button>
+        </div>
+      </div>
+
+      <div id="cert-capture" class="cert-card">
+        <div class="cert-header">
+          <div>
+            <h3 class="cert-title">Nan Flood Mark 2024</h3>
+            <div class="cert-sub">ระบบเตือนภัยและข้อมูลน้ำท่วมเมืองน่าน · Reference Station N.1 = 8.85 m</div>
+          </div>
+          <img src="assets/images/logo.png" alt="Nan Flood Watch" />
+        </div>
+        <div class="cert-body">
+          <img id="cert-photo" class="cert-photo" alt="Flood mark photo" crossorigin="anonymous" />
+          <div>
+            <div class="cert-depth-box">
+              <div style="font-size:0.78rem;color:var(--text-muted);" data-th="ความลึกน้ำท่วมสูงสุด" data-en="Peak Flood Depth">ความลึกน้ำท่วมสูงสุด</div>
+              <div class="cert-depth-num" id="cert-depth">-- cm</div>
+            </div>
+            <div class="cert-info" id="cert-info"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script type="module" src="assets/js/pages/marks.js"></script>
+</body>
+</html>

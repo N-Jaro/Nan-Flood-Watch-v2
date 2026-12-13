@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.wrangler/
+.codegraph/
+node_modules/
+*.log

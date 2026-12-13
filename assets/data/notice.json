@@ -1,0 +1,13 @@
+{
+  "active": true,
+  "level": "info",
+  "updated_at": "2026-12-13",
+  "th": {
+    "title": "หมายเหตุความถูกต้องของข้อมูลและโครงสร้างป้องกันน้ำท่วม",
+    "message": "ข้อมูลเครื่องหมายระดับน้ำอ้างอิงจากการสำรวจภาคสนามเหตุการณ์น้ำท่วมเมืองน่าน โดยอ้างอิงระดับน้ำสถานี N.1 (สะพานพัฒนาภาคเหนือ) กรณีมีการปรับปรุงพนังกั้นน้ำหรือขุดลอกลำน้ำ เกณฑ์การเอ่อล้นอาจเปลี่ยนแปลงได้"
+  },
+  "en": {
+    "title": "Data Validity & Flood-Defence Note",
+    "message": "Flood marks reflect field-surveyed peak water heights in Mueang Nan referenced to Station N.1 (Phatthana Phak Nuea Bridge). Future embankment or channel improvements may shift local overtopping thresholds."
+  }
+}
