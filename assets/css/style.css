@@ -999,6 +999,96 @@ table.data-table {
   gap: 0.4rem;
 }
 
+/* ---------- Wipha Simulation Page ---------- */
+.sim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.sim-tab {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sim-tab.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.sim-panel { display: none; }
+.sim-panel.active { display: block; }
+
+.sim-video-wrap {
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.sim-video-wrap video {
+  width: 100%;
+  max-height: 540px;
+  display: block;
+  background: #000;
+}
+.sim-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  background: #1e293b;
+  color: #fff;
+  flex-wrap: wrap;
+}
+.sim-controls-bar input[type="range"] {
+  flex: 1 1 160px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+.sim-controls-bar .btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.sim-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.sim-caption-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+#sim-max-map {
+  width: 100%;
+  height: 540px;
+}
+@media (max-width: 640px) {
+  #sim-max-map { height: 400px; }
+}
+.scatter-wrap {
+  position: relative;
+  height: 420px;
+  width: 100%;
+}
+@media (max-width: 640px) {
+  .scatter-wrap { height: 320px; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--navy);

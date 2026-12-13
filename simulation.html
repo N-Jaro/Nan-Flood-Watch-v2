@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบจำลองพายุวิภา ปี 2568 | Nan Flood Simulation</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="แบบจำลองเหตุการณ์น้ำท่วมจากพายุวิภา ปี 2568"
+              data-en="Typhoon Wipha (2025) Urban Flood Simulation">
+            แบบจำลองเหตุการณ์น้ำท่วมจากพายุวิภา ปี 2568
+          </h1>
+          <p data-th="ไทม์ไลน์การไหลบ่าของน้ำท่วมเมืองน่าน (23–24 ก.ค. 2568) แผนที่ความลึกสูงสุด และผลการตรวจสอบความแม่นยำเทียบกับค่าสำรวจภาคสนาม"
+             data-en="Time-series inundation video (23–24 Jul 2025), modeled maximum flood depth map, and observed-vs-simulated model validation.">
+            ไทม์ไลน์การไหลบ่าของน้ำท่วมเมืองน่าน (23–24 ก.ค. 2568) แผนที่ความลึกสูงสุด และผลการตรวจสอบความแม่นยำเทียบกับค่าสำรวจภาคสนาม
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-Tab Switcher -->
+      <div class="sim-tabs" role="tablist">
+        <button type="button" class="sim-tab active" data-sim-tab="video" role="tab"
+                data-th="🎥 วิดีโอจำลองน้ำท่วม" data-en="🎥 Flood Simulation Video">
+          🎥 วิดีโอจำลองน้ำท่วม
+        </button>
+        <button type="button" class="sim-tab" data-sim-tab="map" role="tab"
+                data-th="🗺️ แผนที่น้ำท่วมสูงสุด" data-en="🗺️ Max Flood Depth Map">
+          🗺️ แผนที่น้ำท่วมสูงสุด
+        </button>
+        <button type="button" class="sim-tab" data-sim-tab="scatter" role="tab"
+                data-th="📊 ประสิทธิภาพแบบจำลอง" data-en="📊 Model Validation">
+          📊 ประสิทธิภาพแบบจำลอง
+        </button>
+      </div>
+
+      <!-- TAB 1: VIDEO -->
+      <section id="sim-panel-video" class="card sim-panel active">
+        <div class="sim-video-wrap" id="sim-video-stage">
+          <video id="sim-video" autoplay loop muted playsinline preload="metadata">
+            <source src="assets/video/Sim_Flood_Nan_All.mp4" type="video/mp4" />
+          </video>
+
+          <div class="sim-controls-bar">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-play" aria-label="Play or pause">⏸</button>
+            <div class="sim-time-badge">
+              <span id="sim-cur-date">23/7/2025</span>
+              <strong id="sim-cur-time">12:00</strong>
+            </div>
+            <input type="range" id="sim-seek" min="0" max="100" step="0.1" value="0" aria-label="Simulation timeline" />
+            <button type="button" class="btn btn-outline btn-sm" id="btn-sim-fs" aria-label="Fullscreen">⛶</button>
+          </div>
+        </div>
+
+        <div class="sim-caption-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" data-th="ช่วงเวลาจำลอง" data-en="Simulated Window">ช่วงเวลาจำลอง</div>
+            <div style="font-weight:600;font-size:0.95rem;" data-th="23 ก.ค. 2568 12:00 – 24 ก.ค. 2568 04:39 น." data-en="23 Jul 2025 12:00 – 24 Jul 2025 04:39">
+              23 ก.ค. 2568 12:00 – 24 ก.ค. 2568 04:39 น.
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-th="ระยะเวลารวม" data-en="Total Duration">ระยะเวลารวม</div>
+            <div style="font-weight:600;font-size:0.95rem;" data-th="16 ชั่วโมง 39 นาที" data-en="16 hours 39 minutes">
+              16 ชั่วโมง 39 นาที
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-th="วิธีใช้งาน" data-en="How to Control">วิธีใช้งาน</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);" data-th="ลากแถบเลื่อนด้านบนเพื่อดูช่วงเวลาน้ำหลากเข้าพื้นที่เมืองน่าน" data-en="Drag the timeline bar above to inspect flood progression across Mueang Nan.">
+              ลากแถบเลื่อนด้านบนเพื่อดูช่วงเวลาน้ำหลากเข้าพื้นที่เมืองน่าน
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MAX FLOOD DEPTH MAP -->
+      <section id="sim-panel-map" class="card sim-panel">
+        <div class="table-controls">
+          <div>
+            <h2 style="margin:0;font-size:1.08rem;" data-th="แผนที่ระดับน้ำท่วมสูงสุด (แบบจำลองพายุวิภา 2568)" data-en="Modeled Maximum Flood Depth (Wipha 2025)">
+              แผนที่ระดับน้ำท่วมสูงสุด (แบบจำลองพายุวิภา 2568)
+            </h2>
+            <p style="margin:0.2rem 0 0;font-size:0.83rem;color:var(--text-muted);"
+               data-th="ซ้อนทับด้วยจุดตรวจวัดภาคสนาม 46 จุด (คลิกจุดเพื่อเปรียบเทียบค่าจริงกับค่าจำลอง)"
+               data-en="Overlaid with 46 field validation points (click any dot to compare observed vs. simulated depth).">
+              ซ้อนทับด้วยจุดตรวจวัดภาคสนาม 46 จุด (คลิกจุดเพื่อเปรียบเทียบค่าจริงกับค่าจำลอง)
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;font-size:0.82rem;">
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;">
+              <input type="checkbox" id="toggle-val-points" checked />
+              <span data-th="แสดงจุดตรวจวัด 46 จุด" data-en="Show 46 validation points">แสดงจุดตรวจวัด 46 จุด</span>
+            </label>
+            <label for="sim-map-opacity" data-th="ความทึบ:" data-en="Opacity:">ความทึบ:</label>
+            <input type="range" id="sim-map-opacity" min="0.2" max="1" step="0.05" value="0.75" style="width:110px;accent-color:var(--primary);" />
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <div id="sim-max-map"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MODEL PERFORMANCE / VALIDATION -->
+      <section id="sim-panel-scatter" class="card sim-panel">
+        <div class="kpi-strip">
+          <div class="kpi-card" style="border-left:4px solid #2563eb;">
+            <div class="kpi-label">RMSE</div>
+            <div class="kpi-value">1.12 m</div>
+          </div>
+          <div class="kpi-card" style="border-left:4px solid #f97316;">
+            <div class="kpi-label">NSE</div>
+            <div class="kpi-value">−1.08</div>
+          </div>
+          <div class="kpi-card" style="border-left:4px solid #eab308;">
+            <div class="kpi-label">Bias</div>
+            <div class="kpi-value">0.66 m</div>
+          </div>
+          <div class="kpi-card" style="border-left:4px solid #16a34a;">
+            <div class="kpi-label" data-th="ความแม่นยำ (Accuracy)" data-en="Accuracy">ความแม่นยำ (Accuracy)</div>
+            <div class="kpi-value" style="color:#16a34a;">76.9%</div>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <div>
+            <h2 style="margin:0;font-size:1.08rem;" data-th="กราฟเปรียบเทียบความลึกน้ำท่วมจริง vs แบบจำลอง (Observed vs Simulated)" data-en="Observed vs. Simulated Flood Depth Validation">
+              กราฟเปรียบเทียบความลึกน้ำท่วมจริง vs แบบจำลอง (Observed vs Simulated)
+            </h2>
+            <p style="margin:0.2rem 0 0;font-size:0.83rem;color:var(--text-muted);" id="scatter-count-note">
+              n = 46 validation points (Flood_mark_Obs-Sim.csv)
+            </p>
+          </div>
+          <a href="assets/data/Flood_mark_Obs-Sim.csv" download class="btn btn-outline btn-sm"
+             data-th="⬇ ดาวน์โหลด CSV ตรวจวัด" data-en="⬇ Download Validation CSV">
+            ⬇ ดาวน์โหลด CSV ตรวจวัด
+          </a>
+        </div>
+
+        <div class="scatter-wrap">
+          <canvas id="obs-sim-chart"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="assets/js/pages/simulation.js"></script>
+</body>
+</html>

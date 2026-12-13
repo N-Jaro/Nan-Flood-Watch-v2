@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { id: 'marks', href: 'marks.html', key: 'navMarks', soon: false },
   { id: 'poles', href: 'poles.html', key: 'navPoles', soon: false },
   { id: 'risk', href: 'risk.html', key: 'navRisk', soon: false },
+  { id: 'simulation', href: 'simulation.html', key: 'navSim', soon: false },
   { id: 'evac', href: '#evac', key: 'navEvac', soon: true },
 ];
 

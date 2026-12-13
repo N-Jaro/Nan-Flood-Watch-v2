@@ -104,7 +104,8 @@ Features built in Phase 4 (`risk.html` + `assets/js/pages/risk.js`):
 - [x] Unified **N.1 Overbank Scenario Slider** (`+0.10 m` to `+1.50 m` / `N.1 = 7.10–8.50 m`, 20-hr duration) + **Return Period (`10y–500y`)** + **Depth Probability (`0.3m–5.0m`)** tabs with opacity control and live legend (19 v1 model rasters copied to `assets/images/hazard/`).
 - [x] **"Check My Location" tool** (click map or GPS) returning nearest 3 surveyed 2024 flood marks, nearest reference pole + expected depth at selected N.1 level, and deep links to `marks.html` / `poles.html`.
 - [x] **Open Data & Hazard Raster Download Center** (GeoJSON, CSV, and model PNG downloads).
-- [ ] *(Optional later)* Host full 49-file duration matrix (`T1`–`T40`), 16 MB simulation video, and simplified building GeoJSONs on Cloudflare R2.
+- [x] **Typhoon Wipha 2025 Simulation (`simulation.html` + `assets/js/pages/simulation.js`):** 3-tab module with interactive timeline video player (`Sim_Flood_Nan_All.mp4`, 23–24 Jul 2025), modeled max flood map (`Sim_Flood_Nan_All_Max.png` + 46 clickable validation points), and Chart.js Obs-vs-Sim scatter validation (`Flood_mark_Obs-Sim.csv`).
+- [ ] *(Optional later)* Host full 49-file duration matrix (`T1`–`T40`), move 16 MB simulation video to Cloudflare R2 if repo size grows, and add simplified building damage layer (`Nan_Building_Damage.geojson`).
 
 ### Phase 5: Evacuation & Shelters (`evacuation.html`) + Governance (`about.html`) + Homepage Overview Upgrade
 - [ ] Interactive layers: shelters (capacity, contact), hospitals, evacuation routes, flood-cut road danger points.
