@@ -1,0 +1,11 @@
+.git
+.agents
+.codegraph
+.gitignore
+.assetsignore
+wrangler.jsonc
+worker.js
+functions
+scripts
+HANDOFF.md
+README.md
