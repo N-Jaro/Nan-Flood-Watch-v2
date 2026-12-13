@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบเตือนภัยและข้อมูลน้ำท่วมเมืองน่าน | Nan Flood Watch v2</title>
+  <title>ระบบเตือนภัยและข้อมูลน้ำท่วมเมืองน่าน | Nan Flood Watch</title>
   <link rel="icon" href="assets/favicon_io/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,214 +14,136 @@
   <header id="site-header"></header>
 
   <main class="main-content">
-    <div class="container">
+    <div class="container home-clean-wrap">
       <div id="notice-mount"></div>
 
-      <!-- Top Situation Dashboard: Live N.1 Status + Instant "Check My Community" Lookup -->
-      <section class="home-hero-grid" aria-label="Live Flood Situation and Community Lookup">
-        <!-- Left: Actionable Station N.1 Status -->
-        <div class="n1-status-card">
-          <div class="gauge-widget-top">
-            <span class="hero-eyebrow" style="margin-bottom:0;" data-th="สถานี N.1 สะพานพัฒนาภาคเหนือ (แม่น้ำน่าน)" data-en="Station N.1 · Phatthana Phak Nuea Bridge">
-              สถานี N.1 สะพานพัฒนาภาคเหนือ (แม่น้ำน่าน)
-            </span>
-            <span class="status-pill normal" id="n1-status-pill">...</span>
+      <!-- 1. Today's River Status (2-Second Glance) -->
+      <section class="calm-status-hero" aria-label="Station N.1 Water Level">
+        <div class="calm-status-left">
+          <div class="calm-eyebrow" data-th="ระดับน้ำแม่น้ำน่านวันนี้ · สถานี N.1 สะพานพัฒนาภาคเหนือ" data-en="Nan River Today · Station N.1 Bridge">
+            ระดับน้ำแม่น้ำน่านวันนี้ · สถานี N.1 สะพานพัฒนาภาคเหนือ
           </div>
-
-          <h1 class="home-sr-title" data-th="สถานการณ์น้ำท่วมเมืองน่านวันนี้" data-en="Mueang Nan Live Flood Overview">
-            สถานการณ์น้ำท่วมเมืองน่านวันนี้
+          <div class="calm-reading">
+            <span class="val" id="n1-level-val">--.--</span>
+            <span class="unit" data-th="เมตร" data-en="m">เมตร</span>
+            <span class="status-pill normal" id="n1-status-pill" style="margin-left:0.5rem;font-size:0.86rem;padding:0.3rem 0.85rem;">...</span>
+          </div>
+          <h1 class="calm-summary" id="n1-summary-line" data-th="กำลังโหลดสถานะระดับน้ำ..." data-en="Loading water level status...">
+            กำลังโหลดสถานะระดับน้ำ...
           </h1>
-
-          <div class="n1-reading-row">
-            <div class="gauge-reading" style="margin:0;">
-              <span class="val" id="n1-level-val">--.--</span>
-              <span class="unit" data-th="ม." data-en="m">ม.</span>
-            </div>
-            <div class="n1-headroom" id="n1-headroom-box">--</div>
+          <div class="gauge-bar-track" style="max-width:460px;height:10px;margin:0.85rem 0 0.45rem;">
+            <div class="gauge-bar-fill" id="n1-bar-fill" style="width:0%"></div>
           </div>
-
-          <!-- 4-Tier Threshold Progress Bar -->
-          <div class="n1-tier-bar">
-            <div class="gauge-bar-track" style="height:10px;margin:0.4rem 0 0.35rem;">
-              <div class="gauge-bar-fill" id="n1-bar-fill" style="width:0%"></div>
-            </div>
-            <div class="n1-tier-ticks">
-              <span data-th="0 ม." data-en="0 m">0 ม.</span>
-              <span data-th="5.5 เฝ้าระวัง" data-en="5.5 Watch">5.5 เฝ้าระวัง</span>
-              <span data-th="6.5 เตือนภัย" data-en="6.5 Warn">6.5 เตือนภัย</span>
-              <span data-th="7.0 ตลิ่ง" data-en="7.0 Bankfull">7.0 ตลิ่ง</span>
-              <span data-th="8.85 ปี 67" data-en="8.85 Peak">8.85 ปี 67</span>
-            </div>
-          </div>
-
-          <!-- Actionable Tier Advice -->
-          <div class="n1-advice-box" id="n1-advice-box">--</div>
-
-          <div class="gauge-meta" style="margin-top:0.6rem;">
+          <div class="calm-meta">
             <span id="n1-updated-label">--</span>
-            <span id="n1-source-note" style="color:#93c5fd;"></span>
+            <span id="n1-source-note"></span>
           </div>
         </div>
 
-        <!-- Right: Instant Check My Community Lookup -->
-        <div class="card community-lookup-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
-            <h2 style="margin:0;font-size:1.08rem;color:var(--navy);" data-th="📍 เช็กประวัติความลึกน้ำในชุมชนของคุณ" data-en="📍 Check Your Community's Flood History">
-              📍 เช็กประวัติความลึกน้ำในชุมชนของคุณ
-            </h2>
+        <!-- Simple 1-line Place Search -->
+        <form class="calm-search-box" id="home-search-form" action="marks.html" method="get">
+          <label for="home-search-input" data-th="ค้นหาชื่อบ้านหรือชุมชนของคุณ" data-en="Search your street or community">
+            ค้นหาชื่อบ้านหรือชุมชนของคุณ
+          </label>
+          <div class="calm-search-row">
+            <input type="search" id="home-search-input" name="q"
+                   placeholder="เช่น บ้านศรีบุญเรือง, วัดภูมินทร์..."
+                   aria-label="Search community" />
+            <button type="submit" class="btn btn-primary" data-th="ค้นหา" data-en="Search">ค้นหา</button>
           </div>
-          <p style="margin:0 0 0.65rem;font-size:0.82rem;color:var(--text-muted);"
-             data-th="เลือกชุมชนหรือหมู่บ้าน เพื่อดูระดับน้ำท่วมปี 2567 จากจุดสำรวจจริงทันที"
-             data-en="Select your community to see 2024 surveyed water depths immediately.">
-            เลือกชุมชนหรือหมู่บ้าน เพื่อดูระดับน้ำท่วมปี 2567 จากจุดสำรวจจริงทันที
-          </p>
-
-          <select id="home-community-select" aria-label="Select community"
-                  style="width:100%;font-family:inherit;font-size:0.9rem;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--text-main);margin-bottom:0.75rem;">
-            <option value="">กำลังโหลดรายชื่อชุมชน...</option>
-          </select>
-
-          <div id="home-community-result" class="community-result-box"></div>
-
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
-            <a href="marks.html" id="btn-home-open-community" class="btn btn-primary btn-sm" style="flex:1;"
-               data-th="ดูจุดสำรวจบนแผนที่ →" data-en="View on Flood Map →">
-              ดูจุดสำรวจบนแผนที่ →
-            </a>
-            <a href="risk.html" class="btn btn-outline btn-sm"
-               data-th="🎯 เช็กพิกัดบ้านฉัน" data-en="🎯 Check My GPS">
-              🎯 เช็กพิกัดบ้านฉัน
-            </a>
+          <div class="calm-search-hint" data-th="ดูความลึกน้ำท่วมจริงจากจุดสำรวจ 1,185 จุดทั่วเมืองน่าน" data-en="Checks 1,185 real surveyed flood marks across Mueang Nan">
+            ดูความลึกน้ำท่วมจริงจากจุดสำรวจ 1,185 จุดทั่วเมืองน่าน
           </div>
+        </form>
+      </section>
+
+      <!-- 2. 3 Primary Resident Actions (Big, Calm, Clear) -->
+      <section class="section-gap" aria-label="Main Actions">
+        <div class="primary-actions-grid">
+          <a class="action-card" href="risk.html">
+            <div class="action-icon" style="background:#eff6ff;color:#1d4ed8;">📍</div>
+            <h2 data-th="เช็กความเสี่ยงหน้าบ้านฉัน" data-en="Check My House Risk">เช็กความเสี่ยงหน้าบ้านฉัน</h2>
+            <p data-th="แตะตำแหน่งบ้านบนแผนที่หรือใช้ GPS เพื่อดูประวัติความลึกและแผนที่เสี่ยงภัย"
+               data-en="Tap your house on the map or use GPS to see local flood depth and hazard zones.">
+              แตะตำแหน่งบ้านบนแผนที่หรือใช้ GPS เพื่อดูประวัติความลึกและแผนที่เสี่ยงภัย
+            </p>
+            <span class="action-cta" data-th="เช็กพิกัดเลย →" data-en="Check Location →">เช็กพิกัดเลย →</span>
+          </a>
+
+          <a class="action-card" href="marks.html">
+            <div class="action-icon" style="background:#ecfdf5;color:#15803d;">💧</div>
+            <h2 data-th="ดูระดับน้ำท่วมปี 2567" data-en="2024 Flood Marks">ดูระดับน้ำท่วมปี 2567</h2>
+            <p data-th="ดูความสูงน้ำท่วมจริงพร้อมรูปถ่ายภาคสนาม และดาวน์โหลดการ์ดข้อมูลแชร์ได้"
+               data-en="Browse real surveyed water depths with field photos and shareable JPG cards.">
+              ดูความสูงน้ำท่วมจริงพร้อมรูปถ่ายภาคสนาม และดาวน์โหลดการ์ดข้อมูลแชร์ได้
+            </p>
+            <span class="action-cta" data-th="เปิดแผนที่จุดสำรวจ →" data-en="Open Flood Marks →">เปิดแผนที่จุดสำรวจ →</span>
+          </a>
+
+          <a class="action-card" href="evacuation.html">
+            <div class="action-icon" style="background:#fef2f2;color:#b91c1c;">🏥</div>
+            <h2 data-th="หาศูนย์พักพิงและทางเลี่ยง" data-en="Shelters & Safe Roads">หาศูนย์พักพิงและทางเลี่ยง</h2>
+            <p data-th="ค้นหาศูนย์พักพิง โรงพยาบาลใกล้ที่สุด และเช็กจุดถนนที่น้ำท่วมตัดขาด"
+               data-en="Find the nearest open shelter or hospital and avoid flood-cut roads.">
+              ค้นหาศูนย์พักพิง โรงพยาบาลใกล้ที่สุด และเช็กจุดถนนที่น้ำท่วมตัดขาด
+            </p>
+            <span class="action-cta" data-th="ค้นหาศูนย์พักพิง →" data-en="Find Shelter →">ค้นหาศูนย์พักพิง →</span>
+          </a>
         </div>
       </section>
 
-      <!-- 1-Tap Emergency & Evacuation Bar -->
-      <section class="home-emergency-bar section-gap" aria-label="Emergency Hotlines and Shelters">
-        <a href="tel:1784" class="hotline-pill">
-          <span>🚨</span>
-          <div><strong>1784</strong><span data-th="ปภ. สาธารณภัย" data-en="DDPM Disaster">ปภ. สาธารณภัย</span></div>
-        </a>
-        <a href="tel:1669" class="hotline-pill">
-          <span>🚑</span>
-          <div><strong>1669</strong><span data-th="กู้ชีพฉุกเฉิน" data-en="Medical EMS">กู้ชีพฉุกเฉิน</span></div>
-        </a>
-        <a href="tel:054710234" class="hotline-pill">
-          <span>🏛️</span>
-          <div><strong>054-710-234</strong><span data-th="เทศบาลเมืองน่าน" data-en="Nan Municipality">เทศบาลเมืองน่าน</span></div>
-        </a>
-        <a href="evacuation.html" class="hotline-pill shelter-cta">
-          <span>🏥</span>
-          <div>
-            <strong data-th="ค้นหาศูนย์พักพิงใกล้ฉัน →" data-en="Find Nearest Shelter →">ค้นหาศูนย์พักพิงใกล้ฉัน →</strong>
-            <span data-th="ดูจุดถนนขาดและเส้นทางเลี่ยง" data-en="Shelters, hospitals & road cuts">ดูจุดถนนขาดและเส้นทางเลี่ยง</span>
-          </div>
-        </a>
-      </section>
-
-      <!-- City-Wide 2024 Flood Data Overview (2-Column Visuals) -->
-      <section class="overview-grid section-gap" aria-label="2024 Mueang Nan Flood Overview">
-        <!-- Left: Depth Distribution Breakdown -->
+      <!-- 3. More Tools + Quiet Emergency Numbers -->
+      <section class="calm-bottom-grid section-gap">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.75rem;">
-            <h2 style="margin:0;font-size:1.08rem;" data-th="ภาพรวมความลึกน้ำท่วมเมืองน่าน (ปี 2567)" data-en="Mueang Nan 2024 Flood Depth Overview">
-              ภาพรวมความลึกน้ำท่วมเมืองน่าน (ปี 2567)
-            </h2>
-            <a href="marks.html" style="font-size:0.8rem;font-weight:600;" data-th="ดูทั้งหมด →" data-en="Explore →">ดูทั้งหมด →</a>
-          </div>
-
-          <div class="mini-kpi-grid">
-            <div class="mini-kpi">
-              <span class="kpi-label" data-th="จุดสำรวจ" data-en="Marks">จุดสำรวจ</span>
-              <strong id="ov-total">--</strong>
-            </div>
-            <div class="mini-kpi">
-              <span class="kpi-label" data-th="ความลึกเฉลี่ย" data-en="Avg Depth">ความลึกเฉลี่ย</span>
-              <strong id="ov-avg">--</strong>
-            </div>
-            <div class="mini-kpi">
-              <span class="kpi-label" data-th="ลึกสูงสุด" data-en="Max Depth">ลึกสูงสุด</span>
-              <strong id="ov-max">--</strong>
-            </div>
-            <div class="mini-kpi">
-              <span class="kpi-label" data-th="ลึก > 150 ซม." data-en="> 150 cm">ลึก > 150 ซม.</span>
-              <strong id="ov-deep" style="color:#dc2626;">--</strong>
-            </div>
-          </div>
-
-          <div style="margin-top:0.9rem;">
-            <div style="font-size:0.8rem;font-weight:600;color:var(--text-muted);margin-bottom:0.35rem;"
-                 data-th="สัดส่วนจุดสำรวจตามระดับความลึก (5 ระดับ)" data-en="Share of Surveyed Marks by Depth Class">
-              สัดส่วนจุดสำรวจตามระดับความลึก (5 ระดับ)
-            </div>
-            <div class="stacked-bar" id="ov-stacked-bar"></div>
-            <div class="stacked-legend" id="ov-stacked-legend"></div>
+          <h3 style="margin:0 0 0.7rem;font-size:0.96rem;color:var(--navy);" data-th="ข้อมูลเพิ่มเติม" data-en="More Tools">
+            ข้อมูลเพิ่มเติม
+          </h3>
+          <div class="calm-links-list">
+            <a href="poles.html" class="calm-link-item">
+              <span>🚩</span>
+              <div>
+                <strong data-th="หลักระดับน้ำท่วม (Flood Poles)" data-en="Flood Warning Poles">หลักระดับน้ำท่วม (Flood Poles)</strong>
+                <span data-th="ลองเลื่อนระดับน้ำ N.1 ดูความลึกคาดการณ์แต่ละจุด" data-en="Slide N.1 river level to preview depth at each pole">ลองเลื่อนระดับน้ำ N.1 ดูความลึกคาดการณ์แต่ละจุด</span>
+              </div>
+              <span class="calm-arrow">→</span>
+            </a>
+            <a href="simulation.html" class="calm-link-item">
+              <span>🌀</span>
+              <div>
+                <strong data-th="วิดีโอจำลองพายุวิภา ปี 2568" data-en="Typhoon Wipha 2025 Video">วิดีโอจำลองพายุวิภา ปี 2568</strong>
+                <span data-th="ดูภาพเคลื่อนไหวการไหลบ่าของน้ำท่วมเขตเมืองน่าน" data-en="Watch time-series flood progression across Mueang Nan">ดูภาพเคลื่อนไหวการไหลบ่าของน้ำท่วมเขตเมืองน่าน</span>
+              </div>
+              <span class="calm-arrow">→</span>
+            </a>
+            <a href="about.html" class="calm-link-item">
+              <span>📋</span>
+              <div>
+                <strong data-th="เกี่ยวกับระบบ & แบบฟอร์มเจ้าหน้าที่" data-en="About & Officer CSV Templates">เกี่ยวกับระบบ & แบบฟอร์มเจ้าหน้าที่</strong>
+                <span data-th="แหล่งข้อมูลและดาวน์โหลดไฟล์สำหรับหน่วยงานท้องถิ่น" data-en="Data sources and templates for local officers">แหล่งข้อมูลและดาวน์โหลดไฟล์สำหรับหน่วยงานท้องถิ่น</span>
+              </div>
+              <span class="calm-arrow">→</span>
+            </a>
           </div>
         </div>
 
-        <!-- Right: Top 6 Deepest Communities -->
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.75rem;">
-            <h2 style="margin:0;font-size:1.08rem;" data-th="6 ชุมชนที่มีระดับน้ำท่วมเฉลี่ยสูงสุด (≥10 จุด)" data-en="Top 6 Deepest-Affected Communities (≥10 marks)">
-              6 ชุมชนที่มีระดับน้ำท่วมเฉลี่ยสูงสุด (≥10 จุด)
-            </h2>
+          <h3 style="margin:0 0 0.7rem;font-size:0.96rem;color:var(--navy);" data-th="สายด่วนฉุกเฉิน (กดโทรออกได้ทันที)" data-en="Emergency Hotlines (Tap to Call)">
+            สายด่วนฉุกเฉิน (กดโทรออกได้ทันที)
+          </h3>
+          <div class="calm-hotlines">
+            <a href="tel:1784" class="calm-hotline-row">
+              <span>🚨 <span data-th="ปภ. แจ้งเหตุสาธารณภัย" data-en="DDPM Disaster Hotline">ปภ. แจ้งเหตุสาธารณภัย</span></span>
+              <strong>1784</strong>
+            </a>
+            <a href="tel:1669" class="calm-hotline-row">
+              <span>🚑 <span data-th="เจ็บป่วยฉุกเฉิน / กู้ชีพ" data-en="Medical Emergency">เจ็บป่วยฉุกเฉิน / กู้ชีพ</span></span>
+              <strong>1669</strong>
+            </a>
+            <a href="tel:054710234" class="calm-hotline-row">
+              <span>🏛️ <span data-th="เทศบาลเมืองน่าน" data-en="Nan Municipality">เทศบาลเมืองน่าน</span></span>
+              <strong>054-710-234</strong>
+            </a>
           </div>
-          <div class="hbar-list" id="ov-top-communities"></div>
-        </div>
-      </section>
-
-      <!-- Compact Task-Based Quick Tools -->
-      <section class="section-gap">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
-          <h2 style="margin:0;font-size:1.12rem;color:var(--navy);" data-th="เครื่องมือทั้งหมดในระบบ" data-en="All Portal Tools">
-            เครื่องมือทั้งหมดในระบบ
-          </h2>
-          <a href="about.html#officer-templates" style="font-size:0.82rem;font-weight:500;"
-             data-th="📋 สำหรับเจ้าหน้าที่: ดาวน์โหลดแบบฟอร์ม CSV →" data-en="📋 For Officers: Download CSV Templates →">
-            📋 สำหรับเจ้าหน้าที่: ดาวน์โหลดแบบฟอร์ม CSV →
-          </a>
-        </div>
-
-        <div class="tools-compact-grid">
-          <a class="tool-tile" href="marks.html">
-            <span class="tool-tile-icon">💧</span>
-            <div>
-              <strong data-th="เครื่องหมายระดับน้ำ (1,185)" data-en="Flood Marks (1,185)">เครื่องหมายระดับน้ำ (1,185)</strong>
-              <span data-th="ค้นหาจุดสำรวจ รูปถ่าย และการ์ด JPG" data-en="Survey map, photos & JPG cards">ค้นหาจุดสำรวจ รูปถ่าย และการ์ด JPG</span>
-            </div>
-          </a>
-
-          <a class="tool-tile" href="poles.html">
-            <span class="tool-tile-icon">🚩</span>
-            <div>
-              <strong data-th="หลักระดับน้ำ (What-If N.1)" data-en="Flood Poles (N.1 What-If)">หลักระดับน้ำ (What-If N.1)</strong>
-              <span data-th="จำลองความลึกตามระดับน้ำ N.1" data-en="Simulate depth by N.1 level">จำลองความลึกตามระดับน้ำ N.1</span>
-            </div>
-          </a>
-
-          <a class="tool-tile" href="risk.html">
-            <span class="tool-tile-icon">🗺️</span>
-            <div>
-              <strong data-th="แผนที่เสี่ยงภัย & เช็กพิกัด" data-en="Hazard Maps & GPS Check">แผนที่เสี่ยงภัย & เช็กพิกัด</strong>
-              <span data-th="ฉากทัศน์ N.1 รอบปี 10–500 ปี" data-en="N.1 scenarios & 10–500y maps">ฉากทัศน์ N.1 รอบปี 10–500 ปี</span>
-            </div>
-          </a>
-
-          <a class="tool-tile" href="simulation.html">
-            <span class="tool-tile-icon">🌀</span>
-            <div>
-              <strong data-th="จำลองพายุวิภา ปี 2568" data-en="Wipha 2025 Simulation">จำลองพายุวิภา ปี 2568</strong>
-              <span data-th="วิดีโอไทม์ไลน์ & ผลตรวจวัด" data-en="Timeline video & validation">วิดีโอไทม์ไลน์ & ผลตรวจวัด</span>
-            </div>
-          </a>
-
-          <a class="tool-tile" href="evacuation.html">
-            <span class="tool-tile-icon">🏥</span>
-            <div>
-              <strong data-th="ศูนย์พักพิง & จุดถนนขาด" data-en="Shelters & Road Hazards">ศูนย์พักพิง & จุดถนนขาด</strong>
-              <span data-th="ค้นหาศูนย์ใกล้ฉัน & ทางเลี่ยง" data-en="Nearest shelter & detours">ค้นหาศูนย์ใกล้ฉัน & ทางเลี่ยง</span>
-            </div>
-          </a>
         </div>
       </section>
     </div>

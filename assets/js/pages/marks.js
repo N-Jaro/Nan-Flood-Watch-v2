@@ -462,16 +462,20 @@ async function boot() {
   renderDepthChips();
   populateAreaDropdown();
 
-  // Deep link support (?code=NAN24_0001 or ?community=... or ?area=...)
+  // Deep link support (?code=NAN24_0001 or ?community=... or ?area=... or ?q=...)
   const params = new URLSearchParams(window.location.search);
   const areaParam = params.get('area');
   const commParam = params.get('community');
+  const qParam = params.get('q');
   if (areaParam) {
     document.getElementById('filter-area').value = areaParam;
     populateCommunityDropdown(areaParam);
   }
   if (commParam) {
     document.getElementById('filter-community').value = commParam;
+  }
+  if (qParam) {
+    document.getElementById('filter-search').value = qParam;
   }
 
   applyFilters();
