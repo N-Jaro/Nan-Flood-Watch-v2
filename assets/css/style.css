@@ -1147,9 +1147,6 @@ table.data-table {
 }
 
 /* ---------- Calm, Ergonomic Homepage ---------- */
-.home-clean-wrap {
-  max-width: 1060px;
-}
 .calm-status-hero {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
   color: #fff;
