@@ -1,4 +1,4 @@
-﻿id,type,name_th,name_en,tambon,lat,lng,status,capacity,occupancy,phone,facilities,notes
+id,type,name_th,name_en,tambon,lat,lng,status,capacity,occupancy,phone,facilities,notes
 SH01,shelter,โรงเรียนสตรีศรีน่าน,Satri Si Nan School,เทศบาลเมืองน่าน,18.7848,100.7689,standby,400,0,054-710-374,food|water|parking|wheelchair,พื้นที่สูงเขตเทศบาลเมืองน่าน (ข้อมูลตัวอย่าง)
 SH02,shelter,วิทยาลัยเทคนิคน่าน,Nan Technical College,เทศบาลเมืองน่าน,18.7896,100.7734,standby,350,0,054-710-128,food|water|parking|power,อาคารเรียนชั้นสูง รองรับยานพาหนะ (ข้อมูลตัวอย่าง)
 SH03,shelter,สนามกีฬาองค์การบริหารส่วนจังหวัดน่าน,Nan PAO Stadium,ต.ผาสิงห์,18.8045,100.7792,standby,600,0,054-773-888,food|water|parking|wheelchair|pets,พื้นที่กว้าง รองรับผู้อพยพจำนวนมาก (ข้อมูลตัวอย่าง)

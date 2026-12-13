@@ -112,7 +112,7 @@ Features built in Phase 4 (`risk.html` + `assets/js/pages/risk.js`):
 - [x] Interactive layers (`evacuation.html` + `assets/js/pages/evacuation.js`): shelters (capacity, contact, status), hospitals, flood-cut road danger points + detours, 1-tap emergency hotlines (`1784`, `1669`, `191`, Nan Municipality).
 - [x] **"Nearest Shelter" lookup** from user GPS/map click + Google Maps turn-by-turn handoff.
 - [x] Consolidated `about.html` (methodology, dataset freshness registry, officer CSV template downloads).
-- [ ] **Next — Homepage Overview Upgrade (`index.html` + `home.js`):** Upgrade from module launcher to live situational dashboard pulling real data from all live modules (actionable N.1 headroom + tier advice, "Check My Community" quick lookup linking to pre-filtered `marks.html`/`poles.html`, 2024 flood overview KPIs + depth bar + top affected communities, 1-tap emergency hotlines).
+- [x] **Homepage Overview Upgrade (`index.html` + `home.js`):** Upgraded from module launcher to resident-first situational dashboard (actionable N.1 headroom + 4-tier bar + tier advice, instant "Check My Community" lookup wired to `marks.html?community=...`, 1-tap emergency & shelter bar, 2024 stacked depth distribution + Top 6 deepest communities horizontal bar chart, compact 5-tool strip).
 
 ---
 
