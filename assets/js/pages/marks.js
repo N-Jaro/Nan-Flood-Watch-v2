@@ -16,7 +16,7 @@ let currentCertFeature = null;
 
 // Map & marker index
 let map = null;
-let clusterGroup = null;
+let markersLayer = null;
 let legendEl = null;
 let openPopupEntry = null;
 const markerByCode = new Map();
@@ -42,16 +42,12 @@ function initMap() {
     center: NAN_CENTER,
     zoom: 13,
     layers: [defaultLayer],
+    preferCanvas: true,
   });
 
   L.control.layers(baseLayers, {}, { collapsed: true }).addTo(map);
 
-  clusterGroup = L.markerClusterGroup({
-    chunkedLoading: true,
-    maxClusterRadius: 48,
-    spiderfyOnMaxZoom: true,
-  });
-  map.addLayer(clusterGroup);
+  markersLayer = L.layerGroup().addTo(map);
 
   const legend = L.control({ position: 'bottomright' });
   legend.onAdd = () => {
@@ -63,15 +59,6 @@ function initMap() {
 
   map.on('popupclose', () => {
     openPopupEntry = null;
-  });
-}
-
-function makeCircleIcon(color) {
-  return L.divIcon({
-    className: 'custom-depth-dot',
-    html: `<span style="display:block;width:14px;height:14px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.45);"></span>`,
-    iconSize: [14, 14],
-    iconAnchor: [7, 7],
   });
 }
 
@@ -198,7 +185,7 @@ function updateKpis() {
 }
 
 function renderMarkers() {
-  clusterGroup.clearLayers();
+  markersLayer.clearLayers();
   markerByCode.clear();
   openPopupEntry = null;
 
@@ -209,19 +196,23 @@ function renderMarkers() {
     autoPanPaddingBottomRight: L.point(isNarrow ? 16 : 20, isNarrow ? 120 : 20),
   };
 
-  const markers = filteredFeatures.map((f) => {
+  filteredFeatures.forEach((f) => {
     const [lng, lat] = f.geometry.coordinates;
     const cls = getDepthClassInfo(f.properties.depth_class);
-    const m = L.marker([lat, lng], { icon: makeCircleIcon(cls.color) });
+    const m = L.circleMarker([lat, lng], {
+      radius: 5.5,
+      fillColor: cls.color,
+      color: '#ffffff',
+      weight: 1.2,
+      fillOpacity: 0.9,
+    });
     m.bindPopup(() => buildPopupHtml(f), popupOpts);
     m.on('popupopen', () => {
       openPopupEntry = { marker: m, feature: f };
     });
+    m.addTo(markersLayer);
     markerByCode.set(f.properties.code, { marker: m, feature: f });
-    return m;
   });
-
-  clusterGroup.addLayers(markers);
 }
 
 function renderTable() {
@@ -276,10 +267,8 @@ function focusMarkByCode(code) {
   const entry = markerByCode.get(code);
   if (!entry) return;
   const [lng, lat] = entry.feature.geometry.coordinates;
-  clusterGroup.zoomToShowLayer(entry.marker, () => {
-    map.setView([lat, lng], Math.max(map.getZoom(), 17));
-    entry.marker.openPopup();
-  });
+  map.setView([lat, lng], Math.max(map.getZoom(), 17), { animate: false });
+  entry.marker.openPopup();
   document.getElementById('marks-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
