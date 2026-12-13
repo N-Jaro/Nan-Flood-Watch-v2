@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ศูนย์พักพิงและเส้นทางอพยพ | Nan Evacuation & Shelters</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+      <div id="sample-evac-notice"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="ศูนย์พักพิง โรงพยาบาล และจุดเสี่ยงถนนขาด"
+              data-en="Emergency Shelters, Hospitals & Flood-Cut Roads">
+            ศูนย์พักพิง โรงพยาบาล และจุดเสี่ยงถนนขาด
+          </h1>
+          <p data-th="ค้นหาศูนย์พักพิงและโรงพยาบาลใกล้ตำแหน่งคุณ พร้อมตรวจสอบจุดเสี่ยงถนนถูกน้ำท่วมตัดขาดและเส้นทางเลี่ยง"
+             data-en="Find the nearest open shelters and hospitals from your location, and avoid flood-cut road danger points.">
+            ค้นหาศูนย์พักพิงและโรงพยาบาลใกล้ตำแหน่งคุณ พร้อมตรวจสอบจุดเสี่ยงถนนถูกน้ำท่วมตัดขาดและเส้นทางเลี่ยง
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-evac-gps"
+                  data-th="📍 ค้นหาศูนย์พักพิงใกล้ฉัน (GPS)" data-en="📍 Nearest Shelter (GPS)">
+            📍 ค้นหาศูนย์พักพิงใกล้ฉัน (GPS)
+          </button>
+          <a href="about.html#officer-templates" class="btn btn-outline btn-sm"
+             data-th="📋 แบบฟอร์มข้อมูลสำหรับเจ้าหน้าที่" data-en="📋 Officer CSV Templates">
+            📋 แบบฟอร์มข้อมูลสำหรับเจ้าหน้าที่
+          </a>
+        </div>
+      </div>
+
+      <!-- 1-Tap Emergency Hotlines -->
+      <section class="hotline-strip" aria-label="Emergency Hotlines">
+        <a href="tel:1784" class="hotline-pill">
+          <span>🚨</span>
+          <div>
+            <strong>1784</strong>
+            <span data-th="ปภ. แจ้งเหตุสาธารณภัย" data-en="DDPM Disaster Hotline">ปภ. แจ้งเหตุสาธารณภัย</span>
+          </div>
+        </a>
+        <a href="tel:1669" class="hotline-pill">
+          <span>🚑</span>
+          <div>
+            <strong>1669</strong>
+            <span data-th="เจ็บป่วยฉุกเฉิน / กู้ชีพ" data-en="Medical Emergency">เจ็บป่วยฉุกเฉิน / กู้ชีพ</span>
+          </div>
+        </a>
+        <a href="tel:191" class="hotline-pill">
+          <span>🚓</span>
+          <div>
+            <strong>191</strong>
+            <span data-th="แจ้งเหตุด่วนเหตุร้าย" data-en="Police Emergency">แจ้งเหตุด่วนเหตุร้าย</span>
+          </div>
+        </a>
+        <a href="tel:054710234" class="hotline-pill">
+          <span>🏛️</span>
+          <div>
+            <strong>054-710-234</strong>
+            <span data-th="เทศบาลเมืองน่าน" data-en="Nan Municipality">เทศบาลเมืองน่าน</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- 2-Column Interactive Map + Nearest Shelter Lookup -->
+      <section class="risk-grid">
+        <div class="card poles-panel">
+          <div>
+            <div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:0.45rem;"
+                 data-th="แสดงชั้นข้อมูลบนแผนที่" data-en="Visible Map Layers">
+              แสดงชั้นข้อมูลบนแผนที่
+            </div>
+            <div class="bank-filter-row" id="evac-layer-toggles">
+              <button type="button" class="depth-chip active" data-layer="shelter">
+                <span>🏫</span>
+                <span data-th="ศูนย์พักพิง" data-en="Shelters">ศูนย์พักพิง</span>
+              </button>
+              <button type="button" class="depth-chip active" data-layer="hospital">
+                <span>🏥</span>
+                <span data-th="โรงพยาบาล" data-en="Hospitals">โรงพยาบาล</span>
+              </button>
+              <button type="button" class="depth-chip active" data-layer="road_hazard">
+                <span>⚠️</span>
+                <span data-th="จุดถนนขาด/เสี่ยง" data-en="Road Hazards">จุดถนนขาด/เสี่ยง</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="location-box" id="nearest-shelter-box">
+            <div class="location-empty">
+              <div style="font-size:1.35rem;margin-bottom:0.25rem;">🧭</div>
+              <strong data-th="คลิกบนแผนที่หรือกดปุ่ม GPS" data-en="Click on the map or tap GPS">
+                คลิกบนแผนที่หรือกดปุ่ม GPS
+              </strong>
+              <p style="margin:0.25rem 0 0;font-size:0.8rem;color:var(--text-muted);"
+                 data-th="ระบบจะจัดอันดับศูนย์พักพิงและโรงพยาบาลที่ใกล้ที่สุด 3 แห่ง พร้อมปุ่มนำทาง Google Maps"
+                 data-en="Finds the 3 nearest shelters/hospitals with capacity, phone, and Google Maps turn-by-turn directions.">
+                ระบบจะจัดอันดับศูนย์พักพิงและโรงพยาบาลที่ใกล้ที่สุด 3 แห่ง พร้อมปุ่มนำทาง Google Maps
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0.75rem;">
+          <div class="map-wrap">
+            <div id="evac-map"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shelters & Hospitals Directory Table -->
+      <section class="card section-gap">
+        <div class="table-controls">
+          <h2 style="margin:0;font-size:1.1rem;" data-th="รายชื่อศูนย์พักพิงและโรงพยาบาล" data-en="Shelters & Hospitals Directory">
+            รายชื่อศูนย์พักพิงและโรงพยาบาล
+          </h2>
+          <input type="search" id="evac-search" placeholder="ค้นหาชื่อศูนย์พักพิงหรือตำบล..."
+                 style="font-family:inherit;font-size:0.86rem;padding:0.42rem 0.65rem;border:1px solid var(--border);border-radius:8px;min-width:220px;" />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="รหัส" data-en="ID">รหัส</th>
+                <th data-th="ชื่อสถานที่" data-en="Name">ชื่อสถานที่</th>
+                <th data-th="ประเภท" data-en="Type">ประเภท</th>
+                <th data-th="สถานะ" data-en="Status">สถานะ</th>
+                <th data-th="รองรับ (คน)" data-en="Capacity">รองรับ (คน)</th>
+                <th data-th="โทรศัพท์" data-en="Phone">โทรศัพท์</th>
+                <th data-th="จัดการ" data-en="Actions">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="shelters-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Flood-Cut Road Danger Points Table -->
+      <section class="card section-gap">
+        <div class="table-controls">
+          <h2 style="margin:0;font-size:1.1rem;" data-th="จุดเสี่ยงน้ำท่วมตัดขาดเส้นทางและทางเลี่ยง" data-en="Flood-Cut Road Danger Points & Detours">
+            จุดเสี่ยงน้ำท่วมตัดขาดเส้นทางและทางเลี่ยง
+          </h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="รหัส" data-en="ID">รหัส</th>
+                <th data-th="จุดเสี่ยง / ถนน" data-en="Road / Location">จุดเสี่ยง / ถนน</th>
+                <th data-th="ระดับความเสี่ยง" data-en="Severity">ระดับความเสี่ยง</th>
+                <th data-th="เริ่มตัดขาดที่ N.1" data-en="Cut at N.1">เริ่มตัดขาดที่ N.1</th>
+                <th data-th="เส้นทางเลี่ยงแนะนำ" data-en="Recommended Detour">เส้นทางเลี่ยงแนะนำ</th>
+                <th data-th="แผนที่" data-en="Map">แผนที่</th>
+              </tr>
+            </thead>
+            <tbody id="roads-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="assets/js/pages/evacuation.js"></script>
+</body>
+</html>

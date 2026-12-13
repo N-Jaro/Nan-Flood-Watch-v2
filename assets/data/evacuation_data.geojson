@@ -1,0 +1,283 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "sample": true,
+    "updated_at": "2026-12-13",
+    "note_th": "กำลังแสดงข้อมูลตัวอย่างศูนย์พักพิงและจุดเสี่ยงถนนขาด สามารถกรอกแบบฟอร์ม CSV และรันสคริปต์เพื่ออัปเดตข้อมูลจริงจากเจ้าหน้าที่ได้ทันที",
+    "note_en": "Displaying sample shelters & flood-cut road points. Officers can fill the CSV templates and run prepare_evacuation.mjs to publish official data."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7689,
+          18.7848
+        ]
+      },
+      "properties": {
+        "layer": "shelter",
+        "id": "SH01",
+        "type": "shelter",
+        "name_th": "โรงเรียนสตรีศรีน่าน",
+        "name_en": "Satri Si Nan School",
+        "tambon": "เทศบาลเมืองน่าน",
+        "status": "standby",
+        "capacity": 400,
+        "occupancy": 0,
+        "phone": "054-710-374",
+        "facilities": [
+          "food",
+          "water",
+          "parking",
+          "wheelchair"
+        ],
+        "notes": "พื้นที่สูงเขตเทศบาลเมืองน่าน (ข้อมูลตัวอย่าง)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7734,
+          18.7896
+        ]
+      },
+      "properties": {
+        "layer": "shelter",
+        "id": "SH02",
+        "type": "shelter",
+        "name_th": "วิทยาลัยเทคนิคน่าน",
+        "name_en": "Nan Technical College",
+        "tambon": "เทศบาลเมืองน่าน",
+        "status": "standby",
+        "capacity": 350,
+        "occupancy": 0,
+        "phone": "054-710-128",
+        "facilities": [
+          "food",
+          "water",
+          "parking",
+          "power"
+        ],
+        "notes": "อาคารเรียนชั้นสูง รองรับยานพาหนะ (ข้อมูลตัวอย่าง)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7792,
+          18.8045
+        ]
+      },
+      "properties": {
+        "layer": "shelter",
+        "id": "SH03",
+        "type": "shelter",
+        "name_th": "สนามกีฬาองค์การบริหารส่วนจังหวัดน่าน",
+        "name_en": "Nan PAO Stadium",
+        "tambon": "ต.ผาสิงห์",
+        "status": "standby",
+        "capacity": 600,
+        "occupancy": 0,
+        "phone": "054-773-888",
+        "facilities": [
+          "food",
+          "water",
+          "parking",
+          "wheelchair",
+          "pets"
+        ],
+        "notes": "พื้นที่กว้าง รองรับผู้อพยพจำนวนมาก (ข้อมูลตัวอย่าง)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7918,
+          18.7587
+        ]
+      },
+      "properties": {
+        "layer": "shelter",
+        "id": "SH04",
+        "type": "shelter",
+        "name_th": "วัดพระธาตุแช่แห้ง (ลานกิจกรรมฝั่งตะวันออก)",
+        "name_en": "Wat Phra That Chae Haeng (East High Ground)",
+        "tambon": "ต.ม่วงตึ๊ด",
+        "status": "standby",
+        "capacity": 300,
+        "occupancy": 0,
+        "phone": "054-601-146",
+        "facilities": [
+          "food",
+          "water",
+          "parking"
+        ],
+        "notes": "จุดพักพิงพื้นที่สูงฝั่งตะวันออก (ข้อมูลตัวอย่าง)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7682,
+          18.7712
+        ]
+      },
+      "properties": {
+        "layer": "hospital",
+        "id": "HP01",
+        "type": "hospital",
+        "name_th": "โรงพยาบาลน่าน",
+        "name_en": "Nan Hospital",
+        "tambon": "เทศบาลเมืองน่าน",
+        "status": "open",
+        "capacity": 500,
+        "occupancy": 0,
+        "phone": "054-719-000",
+        "facilities": [
+          "medical",
+          "wheelchair",
+          "power"
+        ],
+        "notes": "โรงพยาบาลหลักจังหวัดน่าน ฉุกเฉิน 1669"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7745,
+          18.7955
+        ]
+      },
+      "properties": {
+        "layer": "hospital",
+        "id": "HP02",
+        "type": "hospital",
+        "name_th": "โรงพยาบาลค่ายสุริยพงษ์",
+        "name_en": "Fort Suriyaphong Hospital",
+        "tambon": "ต.ในเวียง",
+        "status": "open",
+        "capacity": 200,
+        "occupancy": 0,
+        "phone": "054-710-161",
+        "facilities": [
+          "medical",
+          "wheelchair",
+          "power"
+        ],
+        "notes": "โรงพยาบาลทหารพื้นที่สูงฝั่งเหนือ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7775,
+          18.7862
+        ]
+      },
+      "properties": {
+        "layer": "road_hazard",
+        "id": "RD01",
+        "name_th": "เชิงสะพานพัฒนาภาคเหนือ (ฝั่งตะวันออก)",
+        "name_en": "Phatthana Phak Nuea Bridge East Approach",
+        "severity": "impassable",
+        "n1_cut_m": 6.6,
+        "detour_th": "เลี่ยงใช้สะพานนครน่านพัฒนา (ทางเลี่ยงเมือง)",
+        "detour_en": "Detour via Nakhon Nan Phatthana Bypass Bridge"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7728,
+          18.7812
+        ]
+      },
+      "properties": {
+        "layer": "road_hazard",
+        "id": "RD02",
+        "name_th": "ถนนสุมนเทวราช ช่วงหน้าวัดภูมินทร์",
+        "name_en": "Sumon Thewarat Rd (Wat Phumin)",
+        "severity": "impassable",
+        "n1_cut_m": 7.1,
+        "detour_th": "เลี่ยงใช้ถนนมหายศฝั่งตะวันตก",
+        "detour_en": "Detour via Mahayot Rd (West)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7739,
+          18.7768
+        ]
+      },
+      "properties": {
+        "layer": "road_hazard",
+        "id": "RD03",
+        "name_th": "ซอยริมน้ำ บ้านศรีบุญเรือง",
+        "name_en": "Ban Si Bun Rueang Riverside Soi",
+        "severity": "impassable",
+        "n1_cut_m": 6.5,
+        "detour_th": "อพยพออกทางถนนอนันตวรฤทธิเดช",
+        "detour_en": "Exit via Anantaworaritthidet Rd"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7708,
+          18.7694
+        ]
+      },
+      "properties": {
+        "layer": "road_hazard",
+        "id": "RD04",
+        "name_th": "แยกบ้านหัวเวียงใต้ – ทางเข้าโรงพยาบาลน่าน",
+        "name_en": "Ban Hua Wiang Tai – Nan Hospital Approach",
+        "severity": "high_vehicle_only",
+        "n1_cut_m": 7.05,
+        "detour_th": "ใช้ทางเข้าด้านถนนวรวิชัย (ฝั่งตะวันตก)",
+        "detour_en": "Use Worawichai Rd west hospital entrance"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7798,
+          18.7815
+        ]
+      },
+      "properties": {
+        "layer": "road_hazard",
+        "id": "RD05",
+        "name_th": "ถนนสายน่าน–แม่จริม ช่วงบ้านแสงดาว",
+        "name_en": "Nan–Mae Charim Rd (Ban Saeng Dao)",
+        "severity": "caution",
+        "n1_cut_m": 7.05,
+        "detour_th": "ชะลอความเร็ว ระวังน้ำไหลข้ามถนน",
+        "detour_en": "Reduce speed; watch for cross-road flow"
+      }
+    }
+  ]
+}

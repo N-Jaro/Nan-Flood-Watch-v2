@@ -1,0 +1,6 @@
+﻿id,name_th,name_en,severity,n1_cut_m,lat,lng,detour_th,detour_en
+RD01,เชิงสะพานพัฒนาภาคเหนือ (ฝั่งตะวันออก),Phatthana Phak Nuea Bridge East Approach,impassable,6.60,18.7862,100.7775,เลี่ยงใช้สะพานนครน่านพัฒนา (ทางเลี่ยงเมือง),Detour via Nakhon Nan Phatthana Bypass Bridge
+RD02,ถนนสุมนเทวราช ช่วงหน้าวัดภูมินทร์,Sumon Thewarat Rd (Wat Phumin),impassable,7.10,18.7812,100.7728,เลี่ยงใช้ถนนมหายศฝั่งตะวันตก,Detour via Mahayot Rd (West)
+RD03,ซอยริมน้ำ บ้านศรีบุญเรือง,Ban Si Bun Rueang Riverside Soi,impassable,6.50,18.7768,100.7739,อพยพออกทางถนนอนันตวรฤทธิเดช,Exit via Anantaworaritthidet Rd
+RD04,แยกบ้านหัวเวียงใต้ – ทางเข้าโรงพยาบาลน่าน,Ban Hua Wiang Tai – Nan Hospital Approach,high_vehicle_only,7.05,18.7694,100.7708,ใช้ทางเข้าด้านถนนวรวิชัย (ฝั่งตะวันตก),Use Worawichai Rd west hospital entrance
+RD05,ถนนสายน่าน–แม่จริม ช่วงบ้านแสงดาว,Nan–Mae Charim Rd (Ban Saeng Dao),caution,7.05,18.7815,100.7798,ชะลอความเร็ว ระวังน้ำไหลข้ามถนน,Reduce speed; watch for cross-road flow

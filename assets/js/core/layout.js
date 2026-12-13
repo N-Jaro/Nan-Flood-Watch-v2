@@ -10,7 +10,8 @@ const NAV_ITEMS = [
   { id: 'poles', href: 'poles.html', key: 'navPoles', soon: false },
   { id: 'risk', href: 'risk.html', key: 'navRisk', soon: false },
   { id: 'simulation', href: 'simulation.html', key: 'navSim', soon: false },
-  { id: 'evac', href: '#evac', key: 'navEvac', soon: true },
+  { id: 'evac', href: 'evacuation.html', key: 'navEvac', soon: false },
+  { id: 'about', href: 'about.html', key: 'navAbout', soon: false },
 ];
 
 export function initLayout(activePage = 'home') {

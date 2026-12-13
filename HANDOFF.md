@@ -107,11 +107,12 @@ Features built in Phase 4 (`risk.html` + `assets/js/pages/risk.js`):
 - [x] **Typhoon Wipha 2025 Simulation (`simulation.html` + `assets/js/pages/simulation.js`):** 3-tab module with interactive timeline video player (`Sim_Flood_Nan_All.mp4`, 23–24 Jul 2025), modeled max flood map (`Sim_Flood_Nan_All_Max.png` + 46 clickable validation points), and Chart.js Obs-vs-Sim scatter validation (`Flood_mark_Obs-Sim.csv`).
 - [ ] *(Optional later)* Host full 49-file duration matrix (`T1`–`T40`), move 16 MB simulation video to Cloudflare R2 if repo size grows, and add simplified building damage layer (`Nan_Building_Damage.geojson`).
 
-### Phase 5: Evacuation & Shelters (`evacuation.html`) + Governance (`about.html`) + Homepage Overview Upgrade
-- [ ] Interactive layers: shelters (capacity, contact), hospitals, evacuation routes, flood-cut road danger points.
-- [ ] **"Nearest Shelter" lookup** from user GPS/click + Google Maps turn-by-turn handoff.
-- [ ] Consolidated `about.html` (methodology, data sources, dataset last-updated timestamps, levee/infrastructure changelog, accessibility audit, GA4/Plausible analytics).
-- [ ] **Homepage Overview Upgrade (`index.html` + `home.js`):** Upgrade from module launcher to live situational dashboard after Phase 3–4 are built (actionable N.1 headroom + tier advice, "Check My Community" quick lookup linking to pre-filtered `marks.html`/`poles.html`, 2024 flood overview KPIs + depth bar + top affected communities, 1-tap emergency hotlines, live module summaries).
+### Phase 5: Evacuation & Shelters (`evacuation.html`) + Governance (`about.html`) — COMPLETED (Officer Templates Ready)
+- [x] Officer data schemas & ready-to-fill CSV templates (`docs/DATA_COLLECTION_SCHEMA.md`, `assets/data/templates/shelters_template.csv`, `road_hazards_template.csv`, `flood_poles_template.csv`) + zero-dep converter (`scripts/prepare_evacuation.mjs`).
+- [x] Interactive layers (`evacuation.html` + `assets/js/pages/evacuation.js`): shelters (capacity, contact, status), hospitals, flood-cut road danger points + detours, 1-tap emergency hotlines (`1784`, `1669`, `191`, Nan Municipality).
+- [x] **"Nearest Shelter" lookup** from user GPS/map click + Google Maps turn-by-turn handoff.
+- [x] Consolidated `about.html` (methodology, dataset freshness registry, officer CSV template downloads).
+- [ ] **Next — Homepage Overview Upgrade (`index.html` + `home.js`):** Upgrade from module launcher to live situational dashboard pulling real data from all live modules (actionable N.1 headroom + tier advice, "Check My Community" quick lookup linking to pre-filtered `marks.html`/`poles.html`, 2024 flood overview KPIs + depth bar + top affected communities, 1-tap emergency hotlines).
 
 ---
 

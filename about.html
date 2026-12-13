@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับโครงการ & แบบฟอร์มเจ้าหน้าที่ | Nan Flood Watch v2</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="เกี่ยวกับโครงการ วิธีการ และแบบฟอร์มจัดเก็บข้อมูล"
+              data-en="About, Methodology & Officer Data Templates">
+            เกี่ยวกับโครงการ วิธีการ และแบบฟอร์มจัดเก็บข้อมูล
+          </h1>
+          <p data-th="แหล่งข้อมูล ความถี่ในการอัปเดต และโครงสร้างไฟล์ CSV สำหรับเจ้าหน้าที่ท้องถิ่นในการนำเข้าข้อมูลเข้าสู่ระบบ"
+             data-en="Data governance, Station N.1 reference methodology, dataset freshness, and ready-to-fill CSV templates for local officers.">
+            แหล่งข้อมูล ความถี่ในการอัปเดต และโครงสร้างไฟล์ CSV สำหรับเจ้าหน้าที่ท้องถิ่นในการนำเข้าข้อมูลเข้าสู่ระบบ
+          </p>
+        </div>
+      </div>
+
+      <!-- Methodology & Governance -->
+      <section class="card">
+        <h2 style="margin:0 0 0.5rem;font-size:1.15rem;" data-th="แนวคิดหลัก: เชื่อมสถานีวัดน้ำ N.1 สู่ระดับถนนในชุมชน" data-en="Core Methodology: Station N.1 to Street-Level Depth">
+          แนวคิดหลัก: เชื่อมสถานีวัดน้ำ N.1 สู่ระดับถนนในชุมชน
+        </h2>
+        <p style="margin:0 0 0.75rem;font-size:0.9rem;color:var(--text-muted);"
+           data-th="ระบบ Nan Flood Watch v2 พัฒนาขึ้นในรูปแบบเว็บแบบสแตติก (Pure Static HTML + ES Modules) เพื่อความเสถียรสูงสุดในช่วงวิกฤติน้ำท่วม ไม่มีต้นทุนเซิร์ฟเวอร์ และรองรับผู้ใช้งานจำนวนมากพร้อมกัน โดยเชื่อมโยงข้อมูลเครื่องหมายระดับน้ำท่วม หลักระดับน้ำ แบบจำลองอุทกภัย และศูนย์พักพิงเข้ากับจุดอ้างอิงเดียวคือ สถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ"
+           data-en="Nan Flood Watch v2 is built as a pure static web portal (HTML + modular ES JavaScript) for maximum resilience during flood traffic spikes and zero server maintenance. Every flood mark, reference pole, hazard raster, and road hazard ties back to Station N.1 (Phatthana Phak Nuea Bridge, Nan River).">
+          ระบบ Nan Flood Watch v2 พัฒนาขึ้นในรูปแบบเว็บแบบสแตติก (Pure Static HTML + ES Modules) เพื่อความเสถียรสูงสุดในช่วงวิกฤติน้ำท่วม ไม่มีต้นทุนเซิร์ฟเวอร์ และรองรับผู้ใช้งานจำนวนมากพร้อมกัน โดยเชื่อมโยงข้อมูลเครื่องหมายระดับน้ำท่วม หลักระดับน้ำ แบบจำลองอุทกภัย และศูนย์พักพิงเข้ากับจุดอ้างอิงเดียวคือ สถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-th="ชุดข้อมูล" data-en="Dataset">ชุดข้อมูล</th>
+                <th data-th="ไฟล์ในระบบ" data-en="Source File">ไฟล์ในระบบ</th>
+                <th data-th="สถานะปัจจุบัน" data-en="Current Status">สถานะปัจจุบัน</th>
+                <th data-th="ผู้รับผิดชอบ / แหล่งที่มา" data-en="Source / Custodian">ผู้รับผิดชอบ / แหล่งที่มา</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-th="เครื่องหมายระดับน้ำปี 2567 (1,185 จุด)" data-en="2024 Flood Marks (1,185 pts)">เครื่องหมายระดับน้ำปี 2567 (1,185 จุด)</td>
+                <td><code>flood_marks_2024.geojson</code></td>
+                <td><span class="tag live" data-th="ข้อมูลสำรวจจริง" data-en="Field Survey">ข้อมูลสำรวจจริง</span></td>
+                <td>Epicollect5 / NRCT · CU · KKU</td>
+              </tr>
+              <tr>
+                <td data-th="แผนที่เสี่ยงภัย & ฉากทัศน์ N.1 (19 ชั้น)" data-en="Hazard & N.1 Scenarios (19 layers)">แผนที่เสี่ยงภัย & ฉากทัศน์ N.1 (19 ชั้น)</td>
+                <td><code>assets/images/hazard/*.png</code></td>
+                <td><span class="tag live" data-th="ผลแบบจำลอง" data-en="Modeled">ผลแบบจำลอง</span></td>
+                <td>Hydrodynamic Model (v1)</td>
+              </tr>
+              <tr>
+                <td data-th="จำลองพายุวิภา ปี 2568 & จุดตรวจวัด 46 จุด" data-en="Wipha 2025 Sim & 46 Validation Pts">จำลองพายุวิภา ปี 2568 & จุดตรวจวัด 46 จุด</td>
+                <td><code>Sim_Flood_Nan_All.mp4</code></td>
+                <td><span class="tag live" data-th="ผลแบบจำลอง" data-en="Modeled">ผลแบบจำลอง</span></td>
+                <td>Wipha 2025 Validation</td>
+              </tr>
+              <tr>
+                <td data-th="หลักระดับน้ำท่วม (Flood Poles)" data-en="Flood Warning Poles">หลักระดับน้ำท่วม (Flood Poles)</td>
+                <td><code>flood_poles.geojson</code></td>
+                <td><span class="tag" data-th="ข้อมูลตัวอย่าง (รอสำรวจ)" data-en="Sample (Awaiting Survey)">ข้อมูลตัวอย่าง (รอสำรวจ)</span></td>
+                <td data-th="เจ้าหน้าที่ท้องถิ่น / ทีมวิจัย" data-en="Local Officers / Research Team">เจ้าหน้าที่ท้องถิ่น / ทีมวิจัย</td>
+              </tr>
+              <tr>
+                <td data-th="ศูนย์พักพิงและจุดถนนขาด" data-en="Shelters & Flood-Cut Roads">ศูนย์พักพิงและจุดถนนขาด</td>
+                <td><code>evacuation_data.geojson</code></td>
+                <td><span class="tag" data-th="ข้อมูลตัวอย่าง (รอเจ้าหน้าที่)" data-en="Sample (Awaiting Officer CSV)">ข้อมูลตัวอย่าง (รอเจ้าหน้าที่)</span></td>
+                <td data-th="ปภ. จังหวัดน่าน / เทศบาลเมืองน่าน" data-en="Nan DDPM / Municipality">ปภ. จังหวัดน่าน / เทศบาลเมืองน่าน</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Officer Data Collection Templates -->
+      <section class="card section-gap" id="officer-templates">
+        <h2 style="margin:0 0 0.35rem;font-size:1.15rem;" data-th="📋 แบบฟอร์มโครงสร้างข้อมูลสำหรับเจ้าหน้าที่ (Officer CSV Templates)" data-en="📋 Officer Data Collection CSV Templates">
+          📋 แบบฟอร์มโครงสร้างข้อมูลสำหรับเจ้าหน้าที่ (Officer CSV Templates)
+        </h2>
+        <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-muted);"
+           data-th="ดาวน์โหลดไฟล์ CSV ด้านล่างเพื่อเปิดกรอกใน Excel หรือ Google Sheets เมื่อกรอกพิกัด (Lat/Lng) และข้อมูลครบถ้วน สามารถส่งให้ผู้ดูแลระบบแปลงเป็น GeoJSON ขึ้นเว็บไซต์ได้ทันทีโดยไม่ต้องแก้โค้ด"
+           data-en="Download the CSV templates below (open in Excel or Google Sheets). Once officers fill coordinates and details, run the included converter script to publish live GeoJSON with zero code changes.">
+          ดาวน์โหลดไฟล์ CSV ด้านล่างเพื่อเปิดกรอกใน Excel หรือ Google Sheets เมื่อกรอกพิกัด (Lat/Lng) และข้อมูลครบถ้วน สามารถส่งให้ผู้ดูแลระบบแปลงเป็น GeoJSON ขึ้นเว็บไซต์ได้ทันทีโดยไม่ต้องแก้โค้ด
+        </p>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <h3 data-th="🏫 แบบฟอร์มศูนย์พักพิง & โรงพยาบาล" data-en="🏫 Shelters & Hospitals CSV">🏫 แบบฟอร์มศูนย์พักพิง & โรงพยาบาล</h3>
+            <p data-th="คอลัมน์: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes"
+               data-en="Columns: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes">
+              คอลัมน์: id, type, name_th, name_en, tambon, lat, lng, status, capacity, occupancy, phone, facilities, notes
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/shelters_template.csv" download class="btn btn-primary btn-sm">⬇ shelters_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="⚠️ แบบฟอร์มจุดเสี่ยงถนนขาด" data-en="⚠️ Flood-Cut Road Hazards CSV">⚠️ แบบฟอร์มจุดเสี่ยงถนนขาด</h3>
+            <p data-th="คอลัมน์: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en"
+               data-en="Columns: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en">
+              คอลัมน์: id, name_th, name_en, severity, n1_cut_m, lat, lng, detour_th, detour_en
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/road_hazards_template.csv" download class="btn btn-primary btn-sm">⬇ road_hazards_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="🚩 แบบฟอร์มหลักระดับน้ำท่วม" data-en="🚩 Flood Warning Poles CSV">🚩 แบบฟอร์มหลักระดับน้ำท่วม</h3>
+            <p data-th="คอลัมน์: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url"
+               data-en="Columns: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url">
+              คอลัมน์: pole_id, pole_name, pole_name_en, bank, tambon, community, lat, lng, base_level_msl, max_flood_level_msl, n1_threshold_m, photo_url
+            </p>
+            <div class="download-links">
+              <a href="assets/data/templates/flood_poles_template.csv" download class="btn btn-primary btn-sm">⬇ flood_poles_template.csv</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="📖 คู่มือคำอธิบายคอลัมน์ทั้งหมด" data-en="📖 Full Schema Documentation">📖 คู่มือคำอธิบายคอลัมน์ทั้งหมด</h3>
+            <p data-th="รายละเอียดค่าที่รองรับ ตัวอย่างการกรอกพิกัด WGS84 และคำสั่งแปลงไฟล์เป็น GeoJSON"
+               data-en="Allowed field values, WGS84 coordinate rules, and CLI conversion command for publishing.">
+              รายละเอียดค่าที่รองรับ ตัวอย่างการกรอกพิกัด WGS84 และคำสั่งแปลงไฟล์เป็น GeoJSON
+            </p>
+            <div class="download-links">
+              <a href="docs/DATA_COLLECTION_SCHEMA.md" download class="btn btn-outline btn-sm">⬇ DATA_COLLECTION_SCHEMA.md</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './assets/js/core/layout.js';
+    initLayout('about');
+  </script>
+</body>
+</html>

@@ -1089,6 +1089,55 @@ table.data-table {
   .scatter-wrap { height: 320px; }
 }
 
+/* ---------- Evacuation & Hotlines Page ---------- */
+.hotline-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.hotline-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid #dc2626;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.hotline-pill:hover {
+  transform: translateY(-1px);
+  border-color: #dc2626;
+  text-decoration: none;
+}
+.hotline-pill > span { font-size: 1.4rem; }
+.hotline-pill strong { display: block; font-size: 1.05rem; color: #b91c1c; line-height: 1.15; }
+.hotline-pill div span { font-size: 0.76rem; color: var(--text-muted); }
+
+#evac-map {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+@media (max-width: 640px) {
+  #evac-map { min-height: 380px; }
+}
+.evac-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--navy);
