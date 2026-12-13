@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เกี่ยวกับโครงการ & แบบฟอร์มเจ้าหน้าที่ | Nan Flood Watch v2</title>
+  <title>เกี่ยวกับโครงการ | Nan Flood Watch v2</title>
   <link rel="icon" href="assets/favicon_io/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,30 +17,79 @@
     <div class="container">
       <div id="notice-mount"></div>
 
-      <div class="page-header">
-        <div>
-          <h1 data-th="เกี่ยวกับโครงการ วิธีการ และแบบฟอร์มจัดเก็บข้อมูล"
-              data-en="About, Methodology & Officer Data Templates">
-            เกี่ยวกับโครงการ วิธีการ และแบบฟอร์มจัดเก็บข้อมูล
-          </h1>
-          <p data-th="แหล่งข้อมูล ความถี่ในการอัปเดต และโครงสร้างไฟล์ CSV สำหรับเจ้าหน้าที่ท้องถิ่นในการนำเข้าข้อมูลเข้าสู่ระบบ"
-             data-en="Data governance, Station N.1 reference methodology, dataset freshness, and ready-to-fill CSV templates for local officers.">
-            แหล่งข้อมูล ความถี่ในการอัปเดต และโครงสร้างไฟล์ CSV สำหรับเจ้าหน้าที่ท้องถิ่นในการนำเข้าข้อมูลเข้าสู่ระบบ
-          </p>
-        </div>
-      </div>
+      <!-- 1. Project Hero Header -->
+      <section class="card" style="text-align:center;padding:2rem 1.5rem;background:linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%);border-color:#dbeafe;">
+        <h1 style="margin:0 0 0.4rem;font-size:1.75rem;color:var(--navy);"
+            data-th="เกี่ยวกับโครงการ" data-en="About the Project">
+          เกี่ยวกับโครงการ
+        </h1>
+        <p style="margin:0;font-size:0.96rem;color:var(--text-muted);"
+           data-th="จากงานวิจัย...สู่ระบบสนับสนุนการตัดสินใจด้านอุทกภัยของจังหวัดน่าน"
+           data-en="From Research to the Nan Flood Disaster Decision Support System">
+          จากงานวิจัย...สู่ระบบสนับสนุนการตัดสินใจด้านอุทกภัยของจังหวัดน่าน
+        </p>
+      </section>
 
-      <!-- Methodology & Governance -->
-      <section class="card">
-        <h2 style="margin:0 0 0.5rem;font-size:1.15rem;" data-th="แนวคิดหลัก: เชื่อมสถานีวัดน้ำ N.1 สู่ระดับถนนในชุมชน" data-en="Core Methodology: Station N.1 to Street-Level Depth">
-          แนวคิดหลัก: เชื่อมสถานีวัดน้ำ N.1 สู่ระดับถนนในชุมชน
-        </h2>
-        <p style="margin:0 0 0.75rem;font-size:0.9rem;color:var(--text-muted);"
-           data-th="ระบบ Nan Flood Watch v2 พัฒนาขึ้นในรูปแบบเว็บแบบสแตติก (Pure Static HTML + ES Modules) เพื่อความเสถียรสูงสุดในช่วงวิกฤติน้ำท่วม ไม่มีต้นทุนเซิร์ฟเวอร์ และรองรับผู้ใช้งานจำนวนมากพร้อมกัน โดยเชื่อมโยงข้อมูลเครื่องหมายระดับน้ำท่วม หลักระดับน้ำ แบบจำลองอุทกภัย และศูนย์พักพิงเข้ากับจุดอ้างอิงเดียวคือ สถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ"
-           data-en="Nan Flood Watch v2 is built as a pure static web portal (HTML + modular ES JavaScript) for maximum resilience during flood traffic spikes and zero server maintenance. Every flood mark, reference pole, hazard raster, and road hazard ties back to Station N.1 (Phatthana Phak Nuea Bridge, Nan River).">
-          ระบบ Nan Flood Watch v2 พัฒนาขึ้นในรูปแบบเว็บแบบสแตติก (Pure Static HTML + ES Modules) เพื่อความเสถียรสูงสุดในช่วงวิกฤติน้ำท่วม ไม่มีต้นทุนเซิร์ฟเวอร์ และรองรับผู้ใช้งานจำนวนมากพร้อมกัน โดยเชื่อมโยงข้อมูลเครื่องหมายระดับน้ำท่วม หลักระดับน้ำ แบบจำลองอุทกภัย และศูนย์พักพิงเข้ากับจุดอ้างอิงเดียวคือ สถานีวัดน้ำ N.1 สะพานพัฒนาภาคเหนือ
+      <!-- 2. Official Project Narrative -->
+      <section class="card section-gap" style="padding:1.75rem 2rem;line-height:1.85;font-size:0.94rem;">
+        <p style="text-indent:2.2rem;margin:0 0 1.15rem;"
+           data-th="Nan Flood Disaster Management Information System หรือ ระบบข้อมูลสารสนเทศเพื่อการจัดการภัยพิบัติน้ำท่วม จังหวัดน่าน พัฒนาขึ้นภายใต้โครงการวิจัย “การพัฒนาระบบการบริหารจัดการทรัพยากรน้ำแบบบูรณาการระดับจังหวัด : กรณีศึกษาจังหวัดน่าน” ซึ่งเป็นส่วนหนึ่งของแผนงานวิจัย “น้ำมั่นคง ไม่ท่วม ไม่แล้ง” ที่ได้รับการสนับสนุนจาก สำนักงานการวิจัยแห่งชาติ (วช.) โดยมีเป้าหมายในการยกระดับการบริหารจัดการทรัพยากรน้ำของจังหวัดน่านด้วยการใช้ข้อมูล วิทยาศาสตร์ วิศวกรรม และเทคโนโลยีดิจิทัลเป็นฐานในการตัดสินใจ เพื่อเพิ่มประสิทธิภาพการบริหารจัดการน้ำในระดับพื้นที่อย่างยั่งยืน"
+           data-en="The Nan Flood Disaster Management Information System (N-FDMIS / Nan Flood Watch) was developed under the provincial integrated water resource management research project for Nan Province, part of the “Water Security: No Flood, No Drought” program funded by the National Research Council of Thailand (NRCT). Its mission is to elevate local water and flood governance using data, engineering science, and digital decision-support tools.">
+          <strong>Nan Flood Disaster Management Information System</strong> หรือ ระบบข้อมูลสารสนเทศเพื่อการจัดการภัยพิบัติน้ำท่วม จังหวัดน่าน พัฒนาขึ้นภายใต้โครงการวิจัย “การพัฒนาระบบการบริหารจัดการทรัพยากรน้ำแบบบูรณาการระดับจังหวัด : กรณีศึกษาจังหวัดน่าน” ซึ่งเป็นส่วนหนึ่งของแผนงานวิจัย “น้ำมั่นคง ไม่ท่วม ไม่แล้ง” ที่ได้รับการสนับสนุนจาก สำนักงานการวิจัยแห่งชาติ (วช.) โดยมีเป้าหมายในการยกระดับการบริหารจัดการทรัพยากรน้ำของจังหวัดน่านด้วยการใช้ข้อมูล วิทยาศาสตร์ วิศวกรรม และเทคโนโลยีดิจิทัลเป็นฐานในการตัดสินใจ เพื่อเพิ่มประสิทธิภาพการบริหารจัดการน้ำในระดับพื้นที่อย่างยั่งยืน
         </p>
 
+        <p style="text-indent:2.2rem;margin:0 0 1.15rem;"
+           data-th="จังหวัดน่านเป็นพื้นที่ต้นน้ำที่มีภูมิประเทศส่วนใหญ่เป็นภูเขาสูง เมื่อเกิดฝนตกหนักมักเกิดน้ำป่าไหลหลากและอุทกภัยฉับพลัน ส่งผลกระทบต่อเขตเทศบาลเมืองน่านและพื้นที่เศรษฐกิจสำคัญของจังหวัด แม้ว่าจะมีระบบตรวจวัดจากหลายหน่วยงาน แต่ที่ผ่านมา ข้อมูลยังแยกส่วนและกระจัดกระจาย การเชื่อมโยงข้อมูลเพื่อใช้ในการคาดการณ์ การระบุพื้นที่เสี่ยง และการสนับสนุนการตัดสินใจของหน่วยงานยังมีข้อจำกัด ส่งผลให้การเตรียมความพร้อมและการสื่อสารเตือนภัยยังไม่สามารถตอบสนองต่อสถานการณ์ได้อย่างเต็มประสิทธิภาพ"
+           data-en="As a mountainous headwater basin, Nan Province frequently experiences flash floods and rapid river inundation across Mueang Nan Municipality and key economic zones. Previously, telemetry and risk data were fragmented across agencies, limiting timely risk identification, preparedness, and public flood communication.">
+          จังหวัดน่านเป็นพื้นที่ต้นน้ำที่มีภูมิประเทศส่วนใหญ่เป็นภูเขาสูง เมื่อเกิดฝนตกหนักมักเกิดน้ำป่าไหลหลากและอุทกภัยฉับพลัน ส่งผลกระทบต่อเขตเทศบาลเมืองน่านและพื้นที่เศรษฐกิจสำคัญของจังหวัด แม้ว่าจะมีระบบตรวจวัดจากหลายหน่วยงาน แต่ที่ผ่านมา ข้อมูลยังแยกส่วนและกระจัดกระจาย การเชื่อมโยงข้อมูลเพื่อใช้ในการคาดการณ์ การระบุพื้นที่เสี่ยง และการสนับสนุนการตัดสินใจของหน่วยงานยังมีข้อจำกัด ส่งผลให้การเตรียมความพร้อมและการสื่อสารเตือนภัยยังไม่สามารถตอบสนองต่อสถานการณ์ได้อย่างเต็มประสิทธิภาพ
+        </p>
+
+        <p style="text-indent:2.2rem;margin:0 0 1.15rem;"
+           data-th="จากช่องว่างดังกล่าว คณะผู้วิจัยจึงร่วมกันพัฒนาระบบสนับสนุนการบริหารจัดการอุทกภัยของจังหวัดน่าน โดยบูรณาการองค์ความรู้จากหลายสาขาวิชา ผ่านความร่วมมือระหว่าง คณะเกษตรศาสตร์บูรณาการ จุฬาลงกรณ์มหาวิทยาลัย ในฐานะผู้ประสานงานด้านการบริหารจัดการน้ำเชิงพื้นที่และการขับเคลื่อนเชิงนโยบาย คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย ด้านแบบจำลองและวิศวกรรมทรัพยากรน้ำ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยขอนแก่น ด้านการพัฒนาแบบจำลองและระบบวิเคราะห์อุทกวิทยา และ วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น ด้านการพัฒนาระบบสารสนเทศ เว็บไซต์ และเทคโนโลยีดิจิทัล โดยทำงานร่วมกับหน่วยงานภาครัฐและภาคีเครือข่ายในจังหวัดน่าน เพื่อพัฒนาระบบที่สามารถนำไปใช้ประโยชน์ได้จริงในการบริหารจัดการอุทกภัย"
+           data-en="To bridge this gap, a multidisciplinary team collaborated across the School of Agricultural Resources and Faculty of Engineering at Chulalongkorn University, together with the Faculty of Engineering and College of Computing at Khon Kaen University, working closely with Nan provincial authorities and local networks to build a practical, field-ready flood management platform.">
+          จากช่องว่างดังกล่าว คณะผู้วิจัยจึงร่วมกันพัฒนาระบบสนับสนุนการบริหารจัดการอุทกภัยของจังหวัดน่าน โดยบูรณาการองค์ความรู้จากหลายสาขาวิชา ผ่านความร่วมมือระหว่าง คณะเกษตรศาสตร์บูรณาการ จุฬาลงกรณ์มหาวิทยาลัย ในฐานะผู้ประสานงานด้านการบริหารจัดการน้ำเชิงพื้นที่และการขับเคลื่อนเชิงนโยบาย คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย ด้านแบบจำลองและวิศวกรรมทรัพยากรน้ำ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยขอนแก่น ด้านการพัฒนาแบบจำลองและระบบวิเคราะห์อุทกวิทยา และ วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น ด้านการพัฒนาระบบสารสนเทศ เว็บไซต์ และเทคโนโลยีดิจิทัล โดยทำงานร่วมกับหน่วยงานภาครัฐและภาคีเครือข่ายในจังหวัดน่าน เพื่อพัฒนาระบบที่สามารถนำไปใช้ประโยชน์ได้จริงในการบริหารจัดการอุทกภัย
+        </p>
+
+        <p style="text-indent:2.2rem;margin:0 0 1.15rem;"
+           data-th="เว็บไซต์แห่งนี้เป็นศูนย์กลางในการเผยแพร่ข้อมูลและผลงานวิจัยด้านการบริหารจัดการน้ำท่วมของจังหวัดน่าน ประกอบด้วย ระบบพยากรณ์และเตือนภัยน้ำท่วม แผนที่พื้นที่เสี่ยงน้ำท่วม ข้อมูลสถานีตรวจวัดปริมาณน้ำท่า ข้อมูลเสาระดับน้ำท่วม (Flood Pole) ระบบติดตามสถานการณ์น้ำ และเครื่องมือสนับสนุนการตัดสินใจด้านอุทกภัย ที่พัฒนาขึ้นจากงานวิจัย เพื่อสนับสนุนการทำงานของหน่วยงานภาครัฐ องค์กรปกครองส่วนท้องถิ่น นักวิชาการ และประชาชน ให้สามารถเข้าถึงข้อมูลเดียวกัน ใช้ข้อมูลประกอบการตัดสินใจ และร่วมกันลดความเสี่ยงจากอุทกภัยได้อย่างมีประสิทธิภาพ"
+           data-en="This portal serves as a unified public hub integrating live Station N.1 river telemetry, 1,185 surveyed flood marks, flood warning poles, hydrodynamic hazard maps, Typhoon Wipha 2025 simulations, and evacuation shelters—giving local agencies, researchers, and residents a single shared source of truth.">
+          เว็บไซต์แห่งนี้เป็นศูนย์กลางในการเผยแพร่ข้อมูลและผลงานวิจัยด้านการบริหารจัดการน้ำท่วมของจังหวัดน่าน ประกอบด้วย ระบบพยากรณ์และเตือนภัยน้ำท่วม แผนที่พื้นที่เสี่ยงน้ำท่วม ข้อมูลสถานีตรวจวัดปริมาณน้ำท่า ข้อมูลเสาระดับน้ำท่วม (Flood Pole) ระบบติดตามสถานการณ์น้ำ และเครื่องมือสนับสนุนการตัดสินใจด้านอุทกภัย ที่พัฒนาขึ้นจากงานวิจัย เพื่อสนับสนุนการทำงานของหน่วยงานภาครัฐ องค์กรปกครองส่วนท้องถิ่น นักวิชาการ และประชาชน ให้สามารถเข้าถึงข้อมูลเดียวกัน ใช้ข้อมูลประกอบการตัดสินใจ และร่วมกันลดความเสี่ยงจากอุทกภัยได้อย่างมีประสิทธิภาพ
+        </p>
+
+        <p style="text-indent:2.2rem;margin:0;"
+           data-th="หัวใจสำคัญของระบบนี้คือแนวคิด Data-driven Disaster Management หรือ “การบริหารจัดการภัยพิบัติด้วยข้อมูล” โดยเชื่อมโยงข้อมูลจากระดับพื้นที่สู่ระดับจังหวัด เพื่อสนับสนุนการตัดสินใจของผู้บริหาร การเตรียมความพร้อมของหน่วยงาน และการสื่อสารความเสี่ยงต่อประชาชน อันจะนำไปสู่การลดความสูญเสียจากอุทกภัย เพิ่มความพร้อมในการรับมือภัยพิบัติ และยกระดับความมั่นคงด้านทรัพยากรน้ำของจังหวัดน่านในระยะยาว ซึ่งสะท้อนเป้าหมายสำคัญของแผนงาน “น้ำมั่นคง ไม่ท่วม ไม่แล้ง” ที่มุ่งใช้ผลงานวิจัยเป็นกลไกขับเคลื่อนการพัฒนาพื้นที่และสนับสนุนการตัดสินใจเชิงนโยบายของประเทศ"
+           data-en="At its core is Data-driven Disaster Management—linking community-level observations to provincial decision-making to reduce flood losses, strengthen preparedness, and advance long-term water security for Nan Province.">
+          หัวใจสำคัญของระบบนี้คือแนวคิด <strong>Data-driven Disaster Management</strong> หรือ “การบริหารจัดการภัยพิบัติด้วยข้อมูล” โดยเชื่อมโยงข้อมูลจากระดับพื้นที่สู่ระดับจังหวัด เพื่อสนับสนุนการตัดสินใจของผู้บริหาร การเตรียมความพร้อมของหน่วยงาน และการสื่อสารความเสี่ยงต่อประชาชน อันจะนำไปสู่การลดความสูญเสียจากอุทกภัย เพิ่มความพร้อมในการรับมือภัยพิบัติ และยกระดับความมั่นคงด้านทรัพยากรน้ำของจังหวัดน่านในระยะยาว ซึ่งสะท้อนเป้าหมายสำคัญของแผนงาน “น้ำมั่นคง ไม่ท่วม ไม่แล้ง” ที่มุ่งใช้ผลงานวิจัยเป็นกลไกขับเคลื่อนการพัฒนาพื้นที่และสนับสนุนการตัดสินใจเชิงนโยบายของประเทศ
+        </p>
+      </section>
+
+      <!-- 3. Academic & Research Collaboration Logos -->
+      <section class="card section-gap" style="padding:2rem 1.5rem;text-align:center;">
+        <h2 style="margin:0 0 1.5rem;font-size:1.12rem;color:var(--primary);"
+            data-th="ความร่วมมือทางวิชาการและการวิจัย" data-en="Academic & Research Collaboration">
+          ความร่วมมือทางวิชาการและการวิจัย
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;align-items:center;">
+          <a href="https://www.nrct.go.th/" target="_blank" rel="noopener" style="color:var(--text-main);text-decoration:none;max-width:220px;">
+            <img src="assets/images/worchor-logo.png" alt="NRCT" style="height:70px;width:auto;margin:0 auto 0.65rem;" />
+            <strong style="display:block;font-size:0.88rem;" data-th="สำนักงานการวิจัยแห่งชาติ (วช.)" data-en="National Research Council of Thailand (NRCT)">สำนักงานการวิจัยแห่งชาติ (วช.)</strong>
+          </a>
+          <a href="https://www.chula.ac.th/" target="_blank" rel="noopener" style="color:var(--text-main);text-decoration:none;max-width:220px;">
+            <img src="assets/images/cu-logo.png" alt="Chulalongkorn University" style="height:70px;width:auto;margin:0 auto 0.65rem;" />
+            <strong style="display:block;font-size:0.88rem;" data-th="จุฬาลงกรณ์มหาวิทยาลัย" data-en="Chulalongkorn University">จุฬาลงกรณ์มหาวิทยาลัย</strong>
+          </a>
+          <a href="https://www.kku.ac.th/" target="_blank" rel="noopener" style="color:var(--text-main);text-decoration:none;max-width:220px;">
+            <img src="assets/images/kku-logo.png" alt="Khon Kaen University" style="height:70px;width:auto;margin:0 auto 0.65rem;" />
+            <strong style="display:block;font-size:0.88rem;" data-th="มหาวิทยาลัยขอนแก่น" data-en="Khon Kaen University">มหาวิทยาลัยขอนแก่น</strong>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Dataset Registry & Status -->
+      <section class="card section-gap">
+        <h2 style="margin:0 0 0.75rem;font-size:1.08rem;" data-th="สถานะชุดข้อมูลในระบบ (Dataset Registry)" data-en="Portal Dataset Registry">
+          สถานะชุดข้อมูลในระบบ (Dataset Registry)
+        </h2>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -62,7 +111,7 @@
                 <td data-th="แผนที่เสี่ยงภัย & ฉากทัศน์ N.1 (19 ชั้น)" data-en="Hazard & N.1 Scenarios (19 layers)">แผนที่เสี่ยงภัย & ฉากทัศน์ N.1 (19 ชั้น)</td>
                 <td><code>assets/images/hazard/*.png</code></td>
                 <td><span class="tag live" data-th="ผลแบบจำลอง" data-en="Modeled">ผลแบบจำลอง</span></td>
-                <td>Hydrodynamic Model (v1)</td>
+                <td>Hydrodynamic Model</td>
               </tr>
               <tr>
                 <td data-th="จำลองพายุวิภา ปี 2568 & จุดตรวจวัด 46 จุด" data-en="Wipha 2025 Sim & 46 Validation Pts">จำลองพายุวิภา ปี 2568 & จุดตรวจวัด 46 จุด</td>
@@ -78,8 +127,8 @@
               </tr>
               <tr>
                 <td data-th="ศูนย์พักพิงและจุดถนนขาด" data-en="Shelters & Flood-Cut Roads">ศูนย์พักพิงและจุดถนนขาด</td>
-                <td><code>evacuation_data.geojson</code></td>
-                <td><span class="tag" data-th="ข้อมูลตัวอย่าง (รอเจ้าหน้าที่)" data-en="Sample (Awaiting Officer CSV)">ข้อมูลตัวอย่าง (รอเจ้าหน้าที่)</span></td>
+                <td><code>evacuation_data.geojson</code> / Google Sheets</td>
+                <td><span class="tag" data-th="พร้อมเชื่อมเรียลไทม์" data-en="Ready for Live Sheet">พร้อมเชื่อมเรียลไทม์</span></td>
                 <td data-th="ปภ. จังหวัดน่าน / เทศบาลเมืองน่าน" data-en="Nan DDPM / Municipality">ปภ. จังหวัดน่าน / เทศบาลเมืองน่าน</td>
               </tr>
             </tbody>
@@ -87,7 +136,7 @@
         </div>
       </section>
 
-      <!-- Officer Manual & Data Input Link -->
+      <!-- 5. Officer Manual & Data Input Link -->
       <section class="card section-gap" id="officer-templates">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
           <div>
