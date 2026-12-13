@@ -13,12 +13,16 @@
    - แท็บ `Road_Hazards` ← นำเข้า `road_hazards_template.csv`
    - แท็บ `Notice` ← นำเข้า `notice_template.csv`
 3. กด **File → Share → Publish to web (เผยแพร่ไปยังเว็บ)**:
-   - เลือกทีละแท็บ (`Shelters`, `Road_Hazards`, `Notice`) และเลือกรูปแบบเป็น **Comma-separated values (.csv)** แล้วกด Publish เพื่อคัดลอกลิงก์ CSV ทั้ง 3 ลิงก์
-4. เปิด **Cloudflare Dashboard → Workers & Pages → `nan-flood-watch-v2` → Settings → Variables and Secrets** แล้วเพิ่มตัวแปร 3 ตัว:
+   - ในแท็บ **Link** ช่องแรกเปลี่ยนจาก `ทั้งเอกสาร (Entire Document)` เป็นชื่อแท็บทีละแท็บ (`Shelters`, `Road_Hazards`, `Notice`)
+   - ช่องที่สองเปลี่ยนจาก `หน้าเว็บ (Web page)` เป็น **Comma-separated values (.csv)** แล้วกด **Publish**
+   - คัดลอกลิงก์ที่ได้ทั้ง 3 ลิงก์ — ลิงก์ที่ถูกต้องจะลงท้ายด้วย `output=csv` เช่น:
+     `https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pub?gid=0&single=true&output=csv`
+   - ⚠️ **ห้ามใช้** ลิงก์ปกติจากช่อง URL ด้านบนที่ลงท้ายด้วย `/edit#gid=0`
+4. เปิด **Cloudflare Dashboard (`dash.cloudflare.com`) → Build → Compute → Workers & Pages → `nan-flood-watch-v2` → Settings → Variables and Secrets → + Add** (เลือก Type = `Text`) แล้วเพิ่มตัวแปร 3 ตัว:
    - `SHELTERS_CSV_URL` = ลิงก์ CSV ของแท็บ `Shelters`
    - `ROADS_CSV_URL` = ลิงก์ CSV ของแท็บ `Road_Hazards`
    - `NOTICE_CSV_URL` = ลิงก์ CSV ของแท็บ `Notice`
-5. กด **Save and Deploy** — เสร็จสมบูรณ์!
+5. กด **Deploy** แล้วตรวจสอบโดยเปิด `https://<your-domain>/api/evacuation` (ควรขึ้น `"source":"google-sheets-live"`) และเปิดหน้า `evacuation.html` จะขึ้นแถบสีเขียว 🟢 เชื่อมต่อข้อมูลเรียลไทม์แล้ว — เสร็จสมบูรณ์!
 
 ---
 

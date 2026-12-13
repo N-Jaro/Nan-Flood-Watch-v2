@@ -141,6 +141,80 @@
             </div>
           </div>
         </div>
+
+        <!-- Detailed Walkthrough: Getting Google Sheet CSV URLs & Adding to Cloudflare -->
+        <div class="overview-grid" style="margin-top:1.15rem;">
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:1rem;">
+            <h3 style="margin:0 0 0.5rem;font-size:0.96rem;color:var(--navy);"
+                data-th="🔗 ขั้นตอนละเอียด: วิธีคัดลอกลิงก์ CSV จาก Google Sheets"
+                data-en="🔗 Step-by-Step: How to Get the 3 CSV URLs from Google Sheets">
+              🔗 ขั้นตอนละเอียด: วิธีคัดลอกลิงก์ CSV จาก Google Sheets
+            </h3>
+            <ol style="margin:0;padding-left:1.2rem;font-size:0.84rem;color:var(--text-main);line-height:1.65;">
+              <li data-th="เปิดไฟล์ Google Sheet ที่นำเข้าทั้ง 3 แท็บแล้ว (Shelters, Road_Hazards, Notice)"
+                  data-en="Open your Google Sheet containing all 3 tabs (Shelters, Road_Hazards, Notice).">
+                เปิดไฟล์ Google Sheet ที่นำเข้าทั้ง 3 แท็บแล้ว (Shelters, Road_Hazards, Notice)
+              </li>
+              <li data-th="คลิกเมนู File (ไฟล์) → Share (แชร์) → Publish to web (เผยแพร่ไปยังเว็บ)"
+                  data-en="Click File → Share → Publish to web.">
+                คลิกเมนู <strong>File (ไฟล์) → Share (แชร์) → Publish to web (เผยแพร่ไปยังเว็บ)</strong>
+              </li>
+              <li data-th="ในแท็บ Link ช่องแรกเปลี่ยนจาก 'ทั้งเอกสาร' เป็นชื่อแท็บ เช่น Shelters และช่องที่สองเปลี่ยนจาก 'หน้าเว็บ' เป็น Comma-separated values (.csv)"
+                  data-en="Under the Link tab, change 'Entire Document' to Shelters, and change 'Web page' to Comma-separated values (.csv).">
+                ในแท็บ Link ช่องแรกเลือกชื่อแท็บ (เช่น <code>Shelters</code>) และช่องที่สองเลือก <code>Comma-separated values (.csv)</code>
+              </li>
+              <li data-th="กดปุ่ม Publish (เผยแพร่) → ตกลง แล้วคัดลอกลิงก์ที่ได้ (ทำซ้ำให้ครบทั้ง 3 แท็บ)"
+                  data-en="Click Publish → OK and copy the generated link. Repeat for Road_Hazards and Notice.">
+                กดปุ่ม <strong>Publish (เผยแพร่)</strong> แล้วคัดลอกลิงก์ (ทำซ้ำให้ครบทั้ง 3 แท็บ)
+              </li>
+            </ol>
+            <div style="margin-top:0.65rem;padding:0.6rem 0.75rem;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:0.78rem;">
+              <strong style="color:#15803d;" data-th="✅ ตัวอย่างลิงก์ที่ถูกต้อง (ลงท้ายด้วย output=csv):" data-en="✅ Correct URL format (ends with output=csv):">
+                ✅ ตัวอย่างลิงก์ที่ถูกต้อง (ลงท้ายด้วย output=csv):
+              </strong><br />
+              <code style="word-break:break-all;color:#0f172a;">https://docs.google.com/spreadsheets/d/e/2PACX-1v.../pub?gid=0&amp;single=true&amp;output=csv</code>
+              <div style="margin-top:0.35rem;color:#b91c1c;"
+                   data-th="❌ ห้ามใช้ลิงก์ปกติจากช่อง URL ด้านบนที่ลงท้ายด้วย /edit#gid=0"
+                   data-en="❌ Do NOT use the normal browser URL ending in /edit#gid=0">
+                ❌ ห้ามใช้ลิงก์ปกติจากช่อง URL ด้านบนที่ลงท้ายด้วย <code>/edit#gid=0</code>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:1rem;">
+            <h3 style="margin:0 0 0.5rem;font-size:0.96rem;color:var(--navy);"
+                data-th="☁️ ขั้นตอนละเอียด: วิธีเพิ่มลิงก์เข้าเว็บไซต์บน Cloudflare"
+                data-en="☁️ Step-by-Step: How to Add the URLs in Cloudflare">
+              ☁️ ขั้นตอนละเอียด: วิธีเพิ่มลิงก์เข้าเว็บไซต์บน Cloudflare
+            </h3>
+            <ol style="margin:0;padding-left:1.2rem;font-size:0.84rem;color:var(--text-main);line-height:1.65;">
+              <li data-th="เข้า dash.cloudflare.com → เมนูซ้าย Build → Compute → Workers &amp; Pages → คลิก nan-flood-watch-v2"
+                  data-en="Open dash.cloudflare.com → Build → Compute → Workers &amp; Pages → click nan-flood-watch-v2.">
+                เข้า <code>dash.cloudflare.com</code> → <strong>Build → Compute → Workers &amp; Pages</strong> → คลิก <code>nan-flood-watch-v2</code>
+              </li>
+              <li data-th="ไปที่แท็บ Settings → หัวข้อ Variables and Secrets → กดปุ่ม + Add"
+                  data-en="Go to Settings → Variables and Secrets → click + Add.">
+                ไปที่แท็บ <strong>Settings → Variables and Secrets</strong> → กด <strong>+ Add</strong>
+              </li>
+              <li data-th="เลือก Type เป็น Text แล้วเพิ่มตัวแปรให้ครบ 3 ตัว (ชื่อต้องตรงตัวพิมพ์ใหญ่ทั้งหมด):"
+                  data-en="Choose Type = Text and add these 3 exact variable names:">
+                เลือก Type = <code>Text</code> แล้วเพิ่มตัวแปร 3 ตัว (ชื่อต้องตรงทั้งหมด):
+              </li>
+            </ol>
+            <div style="margin:0.5rem 0;padding:0.6rem 0.75rem;background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:0.78rem;line-height:1.7;">
+              <div><code>SHELTERS_CSV_URL</code> ← <span data-th="ลิงก์ CSV แท็บ Shelters" data-en="Shelters tab CSV URL">ลิงก์ CSV แท็บ Shelters</span></div>
+              <div><code>ROADS_CSV_URL</code> ← <span data-th="ลิงก์ CSV แท็บ Road_Hazards" data-en="Road_Hazards tab CSV URL">ลิงก์ CSV แท็บ Road_Hazards</span></div>
+              <div><code>NOTICE_CSV_URL</code> ← <span data-th="ลิงก์ CSV แท็บ Notice" data-en="Notice tab CSV URL">ลิงก์ CSV แท็บ Notice</span></div>
+            </div>
+            <div style="font-size:0.82rem;color:var(--text-main);line-height:1.55;">
+              <strong data-th="ตรวจสอบผลหลังกด Deploy:" data-en="Verify after clicking Deploy:">ตรวจสอบผลหลังกด Deploy:</strong>
+              <span data-th="เปิดหน้า /api/evacuation จะขึ้น &quot;source&quot;:&quot;google-sheets-live&quot; และหน้าศูนย์พักพิงจะขึ้นแถบสีเขียว 🟢 เชื่อมต่อข้อมูลเรียลไทม์แล้ว"
+                    data-en="Open /api/evacuation (should show &quot;source&quot;:&quot;google-sheets-live&quot;) and evacuation.html will display the green 🟢 Live Officer Feed banner.">
+                เปิดหน้า <code>/api/evacuation</code> จะขึ้น <code>"source":"google-sheets-live"</code> และหน้าศูนย์พักพิงจะขึ้นแถบสีเขียว 🟢 เชื่อมต่อข้อมูลเรียลไทม์แล้ว
+              </span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 3. Live Operations Playbook -->
