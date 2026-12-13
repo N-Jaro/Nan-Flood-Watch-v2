@@ -47,6 +47,11 @@ html, body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -210,7 +215,10 @@ img { max-width: 100%; display: block; }
 .btn-sm { font-size: 0.8rem; padding: 0.35rem 0.65rem; }
 
 /* ---------- Cards & Layout ---------- */
-.main-content { padding: 1.5rem 0 3rem; }
+.main-content {
+  padding: 1.5rem 0 3rem;
+  flex: 1 0 auto;
+}
 
 .card {
   background: var(--bg-card);
