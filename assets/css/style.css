@@ -869,6 +869,136 @@ table.data-table {
   padding: 1.25rem;
 }
 
+/* ---------- Hazard Maps & My Location Page ---------- */
+.risk-grid {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+@media (max-width: 960px) {
+  .risk-grid { grid-template-columns: 1fr; }
+}
+.risk-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  background: #f1f5f9;
+  padding: 0.3rem;
+  border-radius: var(--radius-sm);
+}
+.risk-tab {
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.4rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.risk-tab.active {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+.risk-panel { display: none; }
+.risk-panel.active { display: block; }
+.risk-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+.risk-chip-grid .depth-chip {
+  justify-content: center;
+}
+#risk-map {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+}
+@media (max-width: 640px) {
+  #risk-map { min-height: 400px; }
+}
+.risk-layer-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.82);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.location-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+}
+.location-empty {
+  text-align: center;
+  padding: 0.6rem 0.25rem;
+}
+.loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.loc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.loc-item:hover {
+  border-color: var(--primary);
+  text-decoration: none;
+}
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+}
+.download-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.download-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--navy);
+}
+.download-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--navy);

@@ -100,10 +100,11 @@ Existing assets available in `h:\projects\Nan-Flood-Risk-info\assets\`:
 - Validation & video: `data/Flood_mark_Obs-Sim.csv`, `video/Sim_Flood_Nan_All.mp4` (16 MB — host on R2, not Git)
 - Buildings: `data/Nan_Building.geojson` (8.17 MB) & `data/Nan_Building_Damage.geojson` (8.87 MB) — **optimize** (simplify via Mapshaper/TopoJSON or convert to FlatGeobuf/PMTiles) before porting so mobile loads fast.
 
-Features to build in Phase 4:
-- [ ] Unified **N.1 Gauge-Level Slider** controlling scenario overlays and building-impact stats.
-- [ ] **"Check My Location" tool** (click map or GPS) returning flood zone, expected depth at selected N.1 level, and nearest 3 flood marks/poles.
-- [ ] **Printable Map & Open Data Download Center** (categorized cards with thumbnails + JPG/PDF/ZIP + GeoJSON/CSV downloads).
+Features built in Phase 4 (`risk.html` + `assets/js/pages/risk.js`):
+- [x] Unified **N.1 Overbank Scenario Slider** (`+0.10 m` to `+1.50 m` / `N.1 = 7.10–8.50 m`, 20-hr duration) + **Return Period (`10y–500y`)** + **Depth Probability (`0.3m–5.0m`)** tabs with opacity control and live legend (19 v1 model rasters copied to `assets/images/hazard/`).
+- [x] **"Check My Location" tool** (click map or GPS) returning nearest 3 surveyed 2024 flood marks, nearest reference pole + expected depth at selected N.1 level, and deep links to `marks.html` / `poles.html`.
+- [x] **Open Data & Hazard Raster Download Center** (GeoJSON, CSV, and model PNG downloads).
+- [ ] *(Optional later)* Host full 49-file duration matrix (`T1`–`T40`), 16 MB simulation video, and simplified building GeoJSONs on Cloudflare R2.
 
 ### Phase 5: Evacuation & Shelters (`evacuation.html`) + Governance (`about.html`) + Homepage Overview Upgrade
 - [ ] Interactive layers: shelters (capacity, contact), hospitals, evacuation routes, flood-cut road danger points.

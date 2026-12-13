@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนที่เสี่ยงภัย & เช็กพิกัดบ้านฉัน | Nan Flood Hazard Maps</title>
+  <link rel="icon" href="assets/favicon_io/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="notice-mount"></div>
+
+      <div class="page-header">
+        <div>
+          <h1 data-th="แผนที่เสี่ยงภัยน้ำท่วม & เช็กพิกัดบ้านฉัน"
+              data-en="Flood Hazard Maps & My Location Check">
+            แผนที่เสี่ยงภัยน้ำท่วม & เช็กพิกัดบ้านฉัน
+          </h1>
+          <p data-th="จำลองฉากทัศน์น้ำล้นตลิ่งสถานี N.1 แผนที่รอบปีการเกิดซ้ำ ความน่าจะเป็นความลึกน้ำท่วม พร้อมคลิกแผนที่เพื่อตรวจสอบประวัติพื้นที่ใกล้บ้านคุณ"
+             data-en="Explore Station N.1 overbank scenarios, return-period and depth-probability hazard layers, and click anywhere (or use GPS) to check nearest flood marks and poles.">
+            จำลองฉากทัศน์น้ำล้นตลิ่งสถานี N.1 แผนที่รอบปีการเกิดซ้ำ ความน่าจะเป็นความลึกน้ำท่วม พร้อมคลิกแผนที่เพื่อตรวจสอบประวัติพื้นที่ใกล้บ้านคุณ
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-use-gps"
+                  data-th="📍 เช็กตำแหน่งฉัน (GPS)" data-en="📍 Check My Location (GPS)">
+            📍 เช็กตำแหน่งฉัน (GPS)
+          </button>
+          <a href="#downloads" class="btn btn-outline btn-sm"
+             data-th="⬇ ศูนย์ดาวน์โหลดข้อมูล" data-en="⬇ Open Data Downloads">
+            ⬇ ศูนย์ดาวน์โหลดข้อมูล
+          </a>
+        </div>
+      </div>
+
+      <!-- 2-Column Main Explorer: Controls + My Location Result | Hazard Map -->
+      <section class="risk-grid">
+        <div class="card poles-panel">
+          <!-- Mode Tabs -->
+          <div class="risk-tabs" role="tablist">
+            <button type="button" class="risk-tab active" data-mode="scenario" role="tab"
+                    data-th="ฉากทัศน์ N.1" data-en="N.1 Scenario">ฉากทัศน์ N.1</button>
+            <button type="button" class="risk-tab" data-mode="rp" role="tab"
+                    data-th="คาบปีการเกิดซ้ำ" data-en="Return Period">คาบปีการเกิดซ้ำ</button>
+            <button type="button" class="risk-tab" data-mode="prob" role="tab"
+                    data-th="ความน่าจะเป็น" data-en="Probability">ความน่าจะเป็น</button>
+          </div>
+
+          <!-- Panel 1: N.1 Overbank Scenario Slider -->
+          <div id="panel-scenario" class="risk-panel active">
+            <div class="slider-card">
+              <div class="slider-top">
+                <strong data-th="ระดับน้ำล้นคันฯ ที่สถานี N.1" data-en="N.1 Overbank Height">
+                  ระดับน้ำล้นคันฯ ที่สถานี N.1
+                </strong>
+                <span class="status-pill critical" id="risk-scenario-pill">+0.50 ม.</span>
+              </div>
+              <div class="slider-readout">
+                <span id="risk-n1-total">7.50</span>
+                <span class="unit" data-th="ม. (N.1) · คงอยู่ 20 ชม." data-en="m (N.1) · 20 hr duration">ม. (N.1) · คงอยู่ 20 ชม.</span>
+              </div>
+              <input type="range" id="scenario-slider" min="0" max="6" step="1" value="2" aria-label="N.1 overbank height scenario" />
+              <div class="slider-scale">
+                <span>+0.10 ม.</span>
+                <span>+0.75 ม.</span>
+                <span>+1.50 ม.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Return Period -->
+          <div id="panel-rp" class="risk-panel">
+            <div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:0.45rem;"
+                 data-th="เลือกคาบปีการเกิดซ้ำ (Return Period)" data-en="Select Return Period">
+              เลือกคาบปีการเกิดซ้ำ (Return Period)
+            </div>
+            <div class="risk-chip-grid" id="rp-chips">
+              <button type="button" class="depth-chip active" data-rp="010" data-th="10 ปี" data-en="10-yr">10 ปี</button>
+              <button type="button" class="depth-chip" data-rp="025" data-th="25 ปี" data-en="25-yr">25 ปี</button>
+              <button type="button" class="depth-chip" data-rp="050" data-th="50 ปี" data-en="50-yr">50 ปี</button>
+              <button type="button" class="depth-chip" data-rp="100" data-th="100 ปี" data-en="100-yr">100 ปี</button>
+              <button type="button" class="depth-chip" data-rp="200" data-th="200 ปี" data-en="200-yr">200 ปี</button>
+              <button type="button" class="depth-chip" data-rp="500" data-th="500 ปี" data-en="500-yr">500 ปี</button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Depth Probability -->
+          <div id="panel-prob" class="risk-panel">
+            <div style="font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:0.45rem;"
+                 data-th="เลือกเกณฑ์ความลึกน้ำท่วมที่สนใจ" data-en="Select Depth Threshold">
+              เลือกเกณฑ์ความลึกน้ำท่วมที่สนใจ
+            </div>
+            <div class="risk-chip-grid" id="prob-chips">
+              <button type="button" class="depth-chip active" data-prob="030" data-th="≥ 0.3 ม." data-en="≥ 0.3 m">≥ 0.3 ม.</button>
+              <button type="button" class="depth-chip" data-prob="050" data-th="≥ 0.5 ม." data-en="≥ 0.5 m">≥ 0.5 ม.</button>
+              <button type="button" class="depth-chip" data-prob="100" data-th="≥ 1.0 ม." data-en="≥ 1.0 m">≥ 1.0 ม.</button>
+              <button type="button" class="depth-chip" data-prob="150" data-th="≥ 1.5 ม." data-en="≥ 1.5 m">≥ 1.5 ม.</button>
+              <button type="button" class="depth-chip" data-prob="300" data-th="≥ 3.0 ม." data-en="≥ 3.0 m">≥ 3.0 ม.</button>
+              <button type="button" class="depth-chip" data-prob="500" data-th="≥ 5.0 ม." data-en="≥ 5.0 m">≥ 5.0 ม.</button>
+            </div>
+          </div>
+
+          <!-- Opacity Control -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;font-size:0.82rem;color:var(--text-muted);">
+            <label for="overlay-opacity" data-th="ความทึบชั้นข้อมูล:" data-en="Layer Opacity:">ความทึบชั้นข้อมูล:</label>
+            <input type="range" id="overlay-opacity" min="0.2" max="1" step="0.05" value="0.70" style="flex:1;accent-color:var(--primary);" />
+            <span id="opacity-val">70%</span>
+          </div>
+
+          <!-- Check My Location Result Box -->
+          <div class="location-box" id="location-result">
+            <div class="location-empty">
+              <div style="font-size:1.35rem;margin-bottom:0.25rem;">📍</div>
+              <strong data-th="คลิกบนแผนที่เพื่อเช็กพิกัดบ้านคุณ" data-en="Click on the map to check your location">
+                คลิกบนแผนที่เพื่อเช็กพิกัดบ้านคุณ
+              </strong>
+              <p style="margin:0.25rem 0 0;font-size:0.8rem;color:var(--text-muted);"
+                 data-th="ระบบจะค้นหาเครื่องหมายระดับน้ำปี 2567 ที่ใกล้ที่สุด 3 จุด และหลักระดับน้ำใกล้เคียงให้ทันที"
+                 data-en="Returns the 3 nearest 2024 flood marks and closest reference pole with expected depth.">
+                ระบบจะค้นหาเครื่องหมายระดับน้ำปี 2567 ที่ใกล้ที่สุด 3 จุด และหลักระดับน้ำใกล้เคียงให้ทันที
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0.75rem;">
+          <div class="map-wrap">
+            <div id="risk-map"></div>
+            <div class="risk-layer-badge" id="risk-layer-badge">N1_H050_T20.png</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Printable Maps & Open Data Download Center -->
+      <section class="card section-gap" id="downloads">
+        <div class="table-controls">
+          <div>
+            <h2 style="margin:0;font-size:1.15rem;" data-th="ศูนย์ดาวน์โหลดแผนที่และข้อมูลเปิด (Open Data)" data-en="Printable Maps & Open Data Download Center">
+              ศูนย์ดาวน์โหลดแผนที่และข้อมูลเปิด (Open Data)
+            </h2>
+            <p style="margin:0.2rem 0 0;font-size:0.84rem;color:var(--text-muted);"
+               data-th="ดาวน์โหลดไฟล์ GeoJSON, CSV และภาพชั้นข้อมูลแบบจำลองอุทกภัยเมืองน่านเพื่อการใช้งานต่อยอด"
+               data-en="Download standardized GeoJSON, CSV, and model raster overlays for Mueang Nan flood planning.">
+              ดาวน์โหลดไฟล์ GeoJSON, CSV และภาพชั้นข้อมูลแบบจำลองอุทกภัยเมืองน่านเพื่อการใช้งานต่อยอด
+            </p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <h3 data-th="💧 เครื่องหมายระดับน้ำปี 2567" data-en="💧 2024 Flood Marks (1,185)">💧 เครื่องหมายระดับน้ำปี 2567</h3>
+            <p data-th="พิกัดและระดับความลึกน้ำท่วมจากการสำรวจภาคสนามจริง" data-en="Field-surveyed coordinates and peak depths across Mueang Nan.">
+              พิกัดและระดับความลึกน้ำท่วมจากการสำรวจภาคสนามจริง
+            </p>
+            <div class="download-links">
+              <a href="assets/data/flood_marks_2024.geojson" download class="btn btn-outline btn-sm">⬇ GeoJSON</a>
+              <a href="assets/data/nan_flood_mark_updated.csv" download class="btn btn-outline btn-sm">⬇ Raw CSV</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="🚩 หลักระดับน้ำท่วม (Flood Poles)" data-en="🚩 Flood Warning Poles">🚩 หลักระดับน้ำท่วม (Flood Poles)</h3>
+            <p data-th="ตำแหน่งหลักระดับน้ำฝั่งตะวันตก–ตะวันออก พร้อมค่า N.1 Threshold" data-en="East & West bank reference pole locations and N.1 thresholds.">
+              ตำแหน่งหลักระดับน้ำฝั่งตะวันตก–ตะวันออก พร้อมค่า N.1 Threshold
+            </p>
+            <div class="download-links">
+              <a href="assets/data/flood_poles.geojson" download class="btn btn-outline btn-sm">⬇ GeoJSON</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="🗺️ แผนที่รอบปีการเกิดซ้ำ (PNG)" data-en="🗺️ Return Period Rasters (PNG)">🗺️ แผนที่รอบปีการเกิดซ้ำ (PNG)</h3>
+            <p data-th="แผนที่ความลึกน้ำท่วมสำหรับรอบปี 10, 50, 100 และ 500 ปี" data-en="Modeled flood depth overlays for 10, 50, 100, and 500-year events.">
+              แผนที่ความลึกน้ำท่วมสำหรับรอบปี 10, 50, 100 และ 500 ปี
+            </p>
+            <div class="download-links">
+              <a href="assets/images/hazard/TR_010y.png" download class="btn btn-outline btn-sm">10y</a>
+              <a href="assets/images/hazard/TR_050y.png" download class="btn btn-outline btn-sm">50y</a>
+              <a href="assets/images/hazard/TR_100y.png" download class="btn btn-outline btn-sm">100y</a>
+              <a href="assets/images/hazard/TR_500y.png" download class="btn btn-outline btn-sm">500y</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <h3 data-th="📊 แผนที่ฉากทัศน์ N.1 (PNG)" data-en="📊 N.1 Overbank Scenarios (PNG)">📊 แผนที่ฉากทัศน์ N.1 (PNG)</h3>
+            <p data-th="ฉากทัศน์น้ำล้นตลิ่งที่สถานี N.1 ระยะเวลา 20 ชั่วโมง" data-en="Station N.1 overbank scenarios (20-hour duration).">
+              ฉากทัศน์น้ำล้นตลิ่งที่สถานี N.1 ระยะเวลา 20 ชั่วโมง
+            </p>
+            <div class="download-links">
+              <a href="assets/images/hazard/N1_H025_T20.png" download class="btn btn-outline btn-sm">+0.25m</a>
+              <a href="assets/images/hazard/N1_H050_T20.png" download class="btn btn-outline btn-sm">+0.50m</a>
+              <a href="assets/images/hazard/N1_H100_T20.png" download class="btn btn-outline btn-sm">+1.00m</a>
+              <a href="assets/images/hazard/N1_H150_T20.png" download class="btn btn-outline btn-sm">+1.50m</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="assets/js/pages/risk.js"></script>
+</body>
+</html>
